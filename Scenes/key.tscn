@@ -8,7 +8,6 @@ size = Vector3(3.2751465, 7.015747, 6.6726074)
 
 [node name="Key" type="Area3D" unique_id=1530791906]
 script = ExtResource("1_udxw8")
-spin_speed = null
 
 [node name="Sketchfab_Scene" parent="." unique_id=459413674 instance=ExtResource("2_brn0f")]
 transform = Transform3D(0.3504591, 0, 0, 0, 0.3504591, 0, 0, 0, 0.3504591, 0, 0, 0)

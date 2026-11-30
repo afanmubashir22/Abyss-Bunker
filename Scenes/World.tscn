@@ -28,7 +28,9 @@
 [ext_resource type="PackedScene" uid="uid://2n4hp3ytucwg" path="res://Scenes/switch_board.tscn" id="26_w86vl"]
 [ext_resource type="PackedScene" uid="uid://dq7dprbmyct63" path="res://Scenes/crowbar_vent_gate.tscn" id="27_g01fq"]
 [ext_resource type="PackedScene" uid="uid://bpg66eai08plp" path="res://Scenes/crowbar.tscn" id="28_0bcf6"]
+[ext_resource type="PackedScene" uid="uid://b24nkh2vgiusk" path="res://Scenes/key_gate.tscn" id="30_7dsfl"]
 [ext_resource type="PackedScene" uid="uid://b0xn14ue8th6t" path="res://Scenes/laser.tscn" id="30_y1bqn"]
+[ext_resource type="PackedScene" uid="uid://c7gv06krcs3yf" path="res://Scenes/key.tscn" id="31_7dsfl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w02q"]
 albedo_texture = ExtResource("1_eu7l1")
@@ -379,9 +381,9 @@ size = Vector3(24.758669, 3.4110718, 4.3618164)
 material = SubResource("StandardMaterial3D_rp4qs")
 
 [node name="CSGBox3D51" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=671517421]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 107.477615, 11.354219, 44.953655)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.628525, 11.354219, 44.953655)
 operation = 2
-size = Vector3(24.758669, 2.4649658, 2.8115234)
+size = Vector3(15.060487, 2.4649658, 2.8115234)
 material = SubResource("StandardMaterial3D_rp4qs")
 
 [node name="CSGBox3D48" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1640651272]
@@ -439,9 +441,9 @@ size = Vector3(4.3187943, 3.531311, 38.845856)
 material = SubResource("StandardMaterial3D_0vv3x")
 
 [node name="CSGBox3D53" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=2127417233]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.45928, 13.589968, 39.467583)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 124.431725, 14.6863575, 47.83924)
 operation = 2
-size = Vector3(18.321886, 6.9364624, 7.5125275)
+size = Vector3(18.608473, 9.129242, 10.932898)
 material = SubResource("StandardMaterial3D_0vv3x")
 
 [node name="CSGBox3D32" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=132509907]
@@ -832,7 +834,7 @@ light_energy = 100.0
 omni_range = 8.957848
 
 [node name="Keycard" parent="." unique_id=245910331 instance=ExtResource("13_ee7l0")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 131.23021, 11.715451, 39.106884)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 129.32086, 12.308756, 47.672115)
 
 [node name="Gate" parent="." unique_id=741916715 instance=ExtResource("14_gn8l5")]
 transform = Transform3D(-0.031201467, 0, -0.9995131, 0, 1, 0, 0.9995131, 0, -0.031201467, -35.75409, 13.604959, -2.0377731)
@@ -958,3 +960,9 @@ transform = Transform3D(-0.013107035, 0, 0.9999141, 0, 1, 0, -0.9999141, 0, -0.0
 
 [node name="Laser8" parent="Lasers" unique_id=188344014 instance=ExtResource("30_y1bqn")]
 transform = Transform3D(-0.013107035, 0, 0.9999141, 0, 1, 0, -0.9999141, 0, -0.013107035, -7.0109677, 0.8571358, -88.894394)
+
+[node name="KeyGate" parent="." unique_id=900453962 instance=ExtResource("30_7dsfl")]
+transform = Transform3D(-0.012129765, 0, -0.99992657, 0, 1, 0, 0.99992657, 0, -0.012129765, 126.51709, 10.266103, 48.106636)
+
+[node name="Key" parent="." unique_id=1530791906 instance=ExtResource("31_7dsfl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1788387, -8.928803, -143.8369)

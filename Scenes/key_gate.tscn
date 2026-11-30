@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://b24nkh2vgiusk"]
+
+[ext_resource type="Script" uid="uid://bt1wjmt4lvhmi" path="res://Script/key_gate.gd" id="1_c1wwg"]
+[ext_resource type="PackedScene" uid="uid://clmewpsqfbf0" path="res://bunker_assets/sci-fi_gated_cell_door.glb" id="1_g5mpg"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_c1wwg"]
+size = Vector3(12, 8, 1.1649399)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8k7se"]
+size = Vector3(10.518429, 7.9718018, 2.9338074)
+
+[node name="KeyGate" type="Node3D" unique_id=900453962]
+script = ExtResource("1_c1wwg")
+
+[node name="GateMesh" type="StaticBody3D" parent="." unique_id=1072290822]
+
+[node name="Sketchfab_Scene" parent="GateMesh" unique_id=712687402 instance=ExtResource("1_g5mpg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.257, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GateMesh" unique_id=561006271]
+transform = Transform3D(1.01, 0, 0, 0, 1.01, 0, 0, 0, 1.01, -0.066, 4.009, 0.113)
+shape = SubResource("BoxShape3D_c1wwg")
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1327079530]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=925993397]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18343163, 3.4859009, 1.0999298)
+shape = SubResource("BoxShape3D_8k7se")
+
+[node name="OpenSound" type="AudioStreamPlayer3D" parent="." unique_id=1641247607]
