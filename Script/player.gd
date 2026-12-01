@@ -1,6 +1,6 @@
 extends CharacterBody3D
-@export var walk_speed: float = 4.5
-@export var sprint_speed: float = 15
+@export var walk_speed: float = 10.0
+@export var sprint_speed: float = 20
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.003
 @export var fall_death_height: float = -25.0
@@ -17,6 +17,7 @@ extends CharacterBody3D
 @onready var hand_screwdriver: Node3D = $Head/Camera3D/HandScrewdriver
 @onready var hand_crowbar = $Head/Camera3D/HandCrowbar
 @onready var jump_sound: AudioStreamPlayer = $JumpSoundPlayer
+@onready var timer_label: Label = %TimerLabel
 @onready var objectives: Array[String] = [
 				"OBJECTIVE 1:\nLocate the screwdriver",
 				"OBJECTIVE 2:\nFind the keycard",
@@ -37,6 +38,8 @@ var has_key: bool = false
 var has_screwdriver: bool = false
 var holding_screwdriver: bool = false
 var has_crowbar: bool = false
+var laser_timer_active:bool = false
+var laser_time_left: float = 21.0
 var holding_crowbar: bool = false
 var has_keycard: bool = false
 var is_climbing: bool = false
@@ -50,6 +53,8 @@ func _ready() -> void:
 		update_hud()
 		if is_instance_valid(hand_flashlight):
 				hand_flashlight.visible = false
+		if is_instance_valid(timer_label):
+				timer_label.visible = false
 		if is_instance_valid(flashlight):
 				flashlight.visible = false
 		if is_instance_valid(message_label):
@@ -88,6 +93,14 @@ func _unhandled_input(event: InputEvent) -> void:
 				elif event.keycode == KEY_2:
 						toggle_crowbar()
 func _physics_process(delta: float) -> void:
+		if laser_timer_active:
+				laser_time_left -= delta
+				if is_instance_valid(timer_label):
+						timer_label.text = "TIME LEFT: %.1f" % max(laser_time_left, 0.0)
+				if laser_time_left <= 0.0:
+						laser_timer_active = false
+						get_tree().reload_current_scene()
+						return
 		is_crouching = Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_C)
 		
 		var target_head_y = stand_head_y - crouch_depth if is_crouching else stand_head_y
@@ -186,11 +199,13 @@ func pickup_flashlight() -> void:
 		flashlight.visible = true
 func pickup_keycard() -> void:
 		has_keycard = true
+		stop_laser_timer()
 		print("Keycard acquired!")
 		show_message("Keycard Acquired!")
 		advance_objective(2)
 func pickup_key() -> void:
 		has_key = true
+		stop_laser_timer()
 		show_message("Key Acquired!")
 func show_message(text: String, duration: float = 2.5) -> void:
 		if not is_instance_valid(message_label):
@@ -253,3 +268,15 @@ func unequip_tools() -> void:
 								hand_screwdriver.visible = false
 				if is_instance_valid(hand_crowbar):
 								hand_crowbar.visible = false
+func start_laser_timer(seconds: float = 21.0) -> void:
+		laser_time_left = seconds
+		laser_timer_active = true
+		if is_instance_valid(timer_label):
+				timer_label.visible = true
+		show_message("21 SECONDS! GET THE KEY!", 2.5)
+func stop_laser_timer() -> void:
+		if laser_timer_active:
+				laser_timer_active = false
+				if is_instance_valid(timer_label):
+						timer_label.visible = false
+				show_message("Timer stopped!", 2.0)

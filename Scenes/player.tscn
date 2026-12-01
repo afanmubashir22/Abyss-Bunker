@@ -165,6 +165,14 @@ theme_override_font_sizes/font_size = 14
 horizontal_alignment = 2
 autowrap_mode = 3
 
+[node name="TimerLabel" type="Label" parent="HUD" unique_id=233463277]
+unique_name_in_owner = true
+offset_left = 177.0
+offset_top = 288.0
+offset_right = 264.0
+offset_bottom = 314.0
+theme_override_font_sizes/font_size = 15
+
 [node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=984116884]
 stream = ExtResource("4_sweqy")
 autoplay = true
