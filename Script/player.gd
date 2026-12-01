@@ -1,12 +1,13 @@
 extends CharacterBody3D
 @export var walk_speed: float = 4.5
-@export var sprint_speed: float = 11
+@export var sprint_speed: float = 15
 @export var jump_velocity: float = 4.5
 @export var mouse_sensitivity: float = 0.003
 @export var fall_death_height: float = -25.0
 @export var crouch_speed: float = 2.5
 @export var crouch_depth: float = 2.0
 @export var crouch_lerp_speed: float = 10.0
+@export var climb_speed: float = 4.0
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var head: Node3D = $Head
 @onready var flashlight: SpotLight3D = $Head/Camera3D/HandFlashlight/SpotLight3D
@@ -38,6 +39,7 @@ var holding_screwdriver: bool = false
 var has_crowbar: bool = false
 var holding_crowbar: bool = false
 var has_keycard: bool = false
+var is_climbing: bool = false
 var  is_crouching: bool = false
 var stand_head_y: float = 0.0
 var stand_height: float = 5.0
@@ -100,6 +102,29 @@ func _physics_process(delta: float) -> void:
 		if position.y < fall_death_height:
 						get_tree().reload_current_scene()
 						return
+		if is_climbing:
+				var climb_dir := 0.0
+				if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+						climb_dir += 1.0
+				if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+						climb_dir -= 1.0
+				var strafe_dir := 0.0
+				if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+						strafe_dir -= 1.0
+				if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+						strafe_dir += 1.0
+				var forward_nudge := -0.15 if climb_dir > 0 else 0.0
+				var move_dir := transform.basis * Vector3(strafe_dir, 0, forward_nudge)
+				velocity.x = move_dir.x * climb_speed
+				velocity.z = move_dir.z * climb_speed
+				velocity.y = climb_dir * climb_speed
+				if Input.is_key_pressed(KEY_SPACE):
+						is_climbing = false
+						velocity.y = jump_velocity
+						if is_instance_valid(jump_sound):
+								jump_sound.play()
+				move_and_slide()
+				return
 		if not is_on_floor():
 				velocity.y -= 18.0 * delta
 		if Input.is_key_pressed(KEY_SPACE) and is_on_floor():

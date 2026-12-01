@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://dm8176k03urap"]
+
+[ext_resource type="Script" uid="uid://bqw0qo8ter6qh" path="res://Script/ladder.gd" id="1_fnw1j"]
+[ext_resource type="PackedScene" uid="uid://cok24124s1gk5" path="res://bunker_assets/ladder.glb" id="2_fc354"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vwlf3"]
+size = Vector3(7.727479, 36.134422, 8.228731)
+
+[node name="Ladder" type="Area3D" unique_id=528353586]
+script = ExtResource("1_fnw1j")
+
+[node name="Sketchfab_Scene" parent="." unique_id=794661488 instance=ExtResource("2_fc354")]
+transform = Transform3D(7.9446535, 0, 0, 0, 9.873562, 0, 0, 0, 4.990376, 0.60119724, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1183358246]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6873454, 3.10849, 0.24858093)
+shape = SubResource("BoxShape3D_vwlf3")
