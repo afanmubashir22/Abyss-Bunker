@@ -176,6 +176,7 @@ theme_override_font_sizes/font_size = 15
 
 [node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=984116884]
 stream = ExtResource("4_sweqy")
+volume_db = -20.0
 autoplay = true
 
 [node name="JumpSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1456767989]

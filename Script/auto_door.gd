@@ -1,7 +1,7 @@
 extends Node3D
 
-@export var open_height: float = 4.0
-@export var slide_duration: float = 1.0
+@export var open_height: float = 8.0
+@export var slide_duration: float = 3.0
 
 @onready var door_mesh: StaticBody3D = $DoorMesh
 @onready var detect_area: Area3D = $DetectArea

@@ -1,15 +1,20 @@
 [gd_scene format=3 uid="uid://b503ojkw7tdp2"]
 
 [ext_resource type="Script" uid="uid://2vp5wsb1vn0q" path="res://Script/auto_door.gd" id="1_lok4u"]
+[ext_resource type="AudioStream" uid="uid://qgrtu3fdwypq" path="res://bunker_assets/freesound_community-sliding-noise-v2-83483 (1).mp3" id="2_uyy8g"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lok4u"]
+albedo_color = Color(0.07683582, 0.07683582, 0.07683582, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_1gtjp"]
+material = SubResource("StandardMaterial3D_lok4u")
 size = Vector3(9.5, 9.9, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lok4u"]
 size = Vector3(9.5, 9.9, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1gtjp"]
-size = Vector3(9.5, 9.9, 5.298477)
+size = Vector3(9.5, 9.9, 16.378029)
 
 [node name="AutoDoor" type="Node3D" unique_id=1415873703]
 script = ExtResource("1_lok4u")
@@ -25,7 +30,9 @@ shape = SubResource("BoxShape3D_lok4u")
 [node name="DetectArea" type="Area3D" parent="." unique_id=813894243]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectArea" unique_id=2142420901]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1237717)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.22304344)
 shape = SubResource("BoxShape3D_1gtjp")
 
 [node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=1084141703]
+stream = ExtResource("2_uyy8g")
+volume_db = 80.0
