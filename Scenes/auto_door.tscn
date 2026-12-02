@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b503ojkw7tdp2"]
+
+[ext_resource type="Script" uid="uid://2vp5wsb1vn0q" path="res://Script/auto_door.gd" id="1_lok4u"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_1gtjp"]
+size = Vector3(9.5, 9.9, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lok4u"]
+size = Vector3(9.5, 9.9, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1gtjp"]
+size = Vector3(9.5, 9.9, 5.298477)
+
+[node name="AutoDoor" type="Node3D" unique_id=1415873703]
+script = ExtResource("1_lok4u")
+
+[node name="DoorMesh" type="StaticBody3D" parent="." unique_id=1042142833]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorMesh" unique_id=1724440573]
+mesh = SubResource("BoxMesh_1gtjp")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorMesh" unique_id=880388063]
+shape = SubResource("BoxShape3D_lok4u")
+
+[node name="DetectArea" type="Area3D" parent="." unique_id=813894243]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectArea" unique_id=2142420901]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2.1237717)
+shape = SubResource("BoxShape3D_1gtjp")
+
+[node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=1084141703]

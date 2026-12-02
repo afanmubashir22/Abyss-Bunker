@@ -4,18 +4,18 @@
 [ext_resource type="PackedScene" uid="uid://c2my71h4k6v8e" path="res://bunker_assets/robot_rk11.glb" id="2_mym6u"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_80nm6"]
-size = Vector3(3.392334, 4.2127686, 4.2402344)
+size = Vector3(4.6309814, 10.757629, 5.4293823)
 
 [node name="RobotQuiz" type="Node3D" unique_id=971282178]
 script = ExtResource("1_pdd87")
 
 [node name="Sketchfab_Scene" parent="." unique_id=1933625422 instance=ExtResource("2_mym6u")]
-transform = Transform3D(0.24502194, 0, 0, 0, 0.24502194, 0, 0, 0, 0.24502194, 0, 0, 0)
+transform = Transform3D(0.494727, 0, 0, 0, 0.49926734, 0, 0, 0, 0.494727, 0, 0, 0)
 
 [node name="InteractArea" type="Area3D" parent="." unique_id=1689766883]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=57131584]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4642334, 1.6063843, 1.6201172)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.19683838, 4.8788147, 2.2146912)
 shape = SubResource("BoxShape3D_80nm6")
 
 [node name="QuizUI" type="CanvasLayer" parent="." unique_id=193724604]
