@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://dq0lj6lvipaxt"]
+
+[ext_resource type="Script" uid="uid://yon88mefqvb6" path="res://Script/hint_computer.gd" id="1_bsqu1"]
+[ext_resource type="PackedScene" uid="uid://dwfyl8pakt3le" path="res://bunker_assets/sci-fi_computer (1).glb" id="1_nffbk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bsqu1"]
+size = Vector3(2.8113403, 4.1583405, 4.64209)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5cnqx"]
+bg_color = Color(0, 0, 0, 1)
+
+[node name="HintComputer" type="Node3D" unique_id=2001939500]
+script = ExtResource("1_bsqu1")
+
+[node name="Sketchfab_Scene" parent="." unique_id=139131718 instance=ExtResource("1_nffbk")]
+transform = Transform3D(0.59939045, 0, 0, 0, 0.59939045, 0, 0, 0, 0.59939045, 0, 0, 0)
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=680504742]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=2056869700]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22921753, -0.2570572, 2.08209)
+shape = SubResource("BoxShape3D_bsqu1")
+
+[node name="HintUI" type="CanvasLayer" parent="." unique_id=38095258]
+
+[node name="Panel" type="Panel" parent="HintUI" unique_id=2053233724]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_5cnqx")
+
+[node name="HintLabel" type="Label" parent="HintUI/Panel" unique_id=1434713916]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2

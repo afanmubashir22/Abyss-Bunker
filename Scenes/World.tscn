@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://beotaphjpr5ut" path="res://Scenes/laser_start_line.tscn" id="34_ao4cr"]
 [ext_resource type="PackedScene" uid="uid://be0yvktdtlq0s" path="res://Scenes/robot_quiz.tscn" id="35_irg3d"]
 [ext_resource type="PackedScene" uid="uid://b503ojkw7tdp2" path="res://Scenes/auto_door.tscn" id="36_y8a40"]
+[ext_resource type="PackedScene" uid="uid://dq0lj6lvipaxt" path="res://Scenes/hint_computer.tscn" id="39_5dli4"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w02q"]
 albedo_texture = ExtResource("1_eu7l1")
@@ -759,7 +760,13 @@ transform = Transform3D(-2.274367, 0, -0.017048003, 0, 1.3362536, 0, 0.029018871
 transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451, 0, 1.3362489, -61.39843, 13.998119, -78.567894)
 
 [node name="Sketchfab_Scene59" parent="models" unique_id=2038899115 instance=ExtResource("16_w86vl")]
-transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451, 0, 1.3362489, -30.996397, 13.998119, -78.567894)
+transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451, 0, 1.3362489, -30.996397, 12.863447, -78.567894)
+
+[node name="Sketchfab_Scene78" parent="models" unique_id=928903097 instance=ExtResource("16_w86vl")]
+transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451, 0, 1.3362489, -7.6968694, 12.863447, -10.750328)
+
+[node name="Sketchfab_Scene79" parent="models" unique_id=621983364 instance=ExtResource("16_w86vl")]
+transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451, 0, 1.3362489, 0.5547271, 12.863447, 22.823685)
 
 [node name="Sketchfab_Scene55" parent="models" unique_id=340861400 instance=ExtResource("16_1fphk")]
 transform = Transform3D(9.122204, 0, 0, 0, 9.122204, 0, 0, 0, 9.122204, -11.828197, 16.529556, 43.355484)
@@ -1038,7 +1045,7 @@ reward_screwdriver = NodePath("../Screwdriver")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.015448, 15.014951, -26.189575)
 
 [node name="AutoDoor5" parent="AutoDoor6" unique_id=1556595889 instance=ExtResource("36_y8a40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.360722, 15.014951, 25.203754)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.360722, 15.014951, 26.388247)
 
 [node name="AutoDoor2" parent="AutoDoor6" unique_id=1111695088 instance=ExtResource("36_y8a40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.47178, 14.961436, -14.342854)
@@ -1065,3 +1072,19 @@ transform = Transform3D(0.9997673, 0, -0.021570597, 0, 1, 0, 0.021570597, 0, 0.9
 
 [node name="Crowbar" parent="vent gate" unique_id=178378228 instance=ExtResource("28_0bcf6")]
 transform = Transform3D(1.429593, 0, 0, 0, 1.4096645, -0.23787017, 0, 0.23787017, 1.4096645, -36.9748, 10.596473, 50.171844)
+
+[node name="HintComputer" parent="." unique_id=2001939500 instance=ExtResource("39_5dli4")]
+transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -32.7389, 12.904827, -79.4982)
+hint_text = "SYSTEM HINT:
+Answer the Robots Question correctly to obtain the screwdriver."
+
+[node name="HintComputer2" parent="." unique_id=979476380 instance=ExtResource("39_5dli4")]
+transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -8.902289, 12.904827, -11.373499)
+hint_text = "SYSTEM HINT:
+get the Crowbar and dont touch the laser else you get eliminated"
+
+[node name="HintComputer3" parent="." unique_id=312782292 instance=ExtResource("39_5dli4")]
+transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.026002437, 0, -0.999662, 0.85516024, 12.904827, 23.63891)
+hint_text = "SYSTEM HINT:
+WALK = WASD      JUMP = SPACE    SPRINT = SHIFT    CROUCH = CTRL/C     TOOGLE = 1,2     1 = SCREWDRIVER 2 = CROWBAR   INTERACT = E     Turn ON the switch to open light.
+"
