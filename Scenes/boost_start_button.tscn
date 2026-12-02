@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://c3kdkiaxe01kh"]
+
+[ext_resource type="Script" uid="uid://cn7fhpd32ish2" path="res://Script/boost_start_button.gd" id="1_jjlbx"]
+[ext_resource type="PackedScene" uid="uid://dkvy5jpp18e4e" path="res://bunker_assets/rusty_green_button.glb" id="1_rdcxs"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jjlbx"]
+size = Vector3(7.4845886, 10.117272, 6.9630737)
+
+[node name="BoostStartButton" type="Node3D" unique_id=73931642]
+script = ExtResource("1_jjlbx")
+
+[node name="Sketchfab_Scene" parent="." unique_id=811459610 instance=ExtResource("1_rdcxs")]
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=2121244821]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1303943442]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.949997, -3.23974, 0.30099487)
+shape = SubResource("BoxShape3D_jjlbx")

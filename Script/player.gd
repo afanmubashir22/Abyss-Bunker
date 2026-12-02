@@ -10,6 +10,7 @@ extends CharacterBody3D
 @export var climb_speed: float = 4.0
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var head: Node3D = $Head
+@onready var camera: Camera3D = $Head/Camera3D
 @onready var flashlight: SpotLight3D = $Head/Camera3D/HandFlashlight/SpotLight3D
 @onready var crystal_label: Label = %CrystalLabel
 @onready var tick_sound: AudioStreamPlayer = get_node_or_null("TickSound")
@@ -39,6 +40,12 @@ var has_key: bool = false
 var has_screwdriver: bool = false
 var holding_screwdriver: bool = false
 var has_crowbar: bool = false
+var boost_timer_active: bool = false
+var boost_time_left: float = 10.0
+var normal_walk_speed: float
+var normal_sprint_speed: float
+var normal_jump_velocity: float
+var normal_fov: float = 75.0
 var laser_timer_active:bool = false
 var laser_time_left: float = 21.0
 var holding_crowbar: bool = false
@@ -74,6 +81,11 @@ func _ready() -> void:
 		update_objective()
 		if is_instance_valid(bgm_player):
 				bgm_player.finished.connect(bgm_player.play)
+		normal_walk_speed = walk_speed
+		normal_sprint_speed = sprint_speed
+		normal_jump_velocity = jump_velocity
+		if is_instance_valid(camera):
+				normal_fov = camera.fov
 func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
 				if not get_tree().paused:
@@ -113,7 +125,20 @@ func _physics_process(delta: float) -> void:
 		
 		var target_head_y = stand_head_y - crouch_depth if is_crouching else stand_head_y
 		head.position.y = lerp(head.position.y,target_head_y, crouch_lerp_speed * delta)
-		
+		if boost_timer_active:
+				boost_time_left -= delta
+				if is_instance_valid(timer_label):
+						timer_label.text = "BOOST TIME: %.1f" %max(boost_time_left, 0.0)
+				if boost_time_left <= 5.0 and boost_time_left > 0.0:
+						var current_sec = int(ceil(boost_time_left))
+						if current_sec != last_tick_second:
+								last_tick_second = current_sec
+								if is_instance_valid(tick_sound) and tick_sound.stream != null:
+										tick_sound.play()
+				if boost_time_left <= 0.0:
+						boost_timer_active = false
+						get_tree().reload_current_scene()
+						return
 		if collision_shape.shape is CapsuleShape3D:
 				var target_height = stand_height - crouch_depth if is_crouching else stand_height
 				collision_shape.shape.height = lerp(collision_shape.shape.height, target_height, crouch_lerp_speed * delta)
@@ -291,3 +316,30 @@ func stop_laser_timer() -> void:
 						if is_instance_valid(tick_sound):
 							tick_sound.stop()
 						show_message("Timer stopped!", 2.0)
+func start_speed_challenge(seconds: float = 10.0) -> void:
+		boost_time_left = seconds
+		last_tick_second = -1
+		boost_timer_active = true
+		walk_speed = normal_walk_speed * 2.0
+		sprint_speed = normal_sprint_speed * 1.8
+		jump_velocity = normal_jump_velocity * 2.0
+		if is_instance_valid(camera):
+				var tween = create_tween()
+				tween.tween_property(camera, "fov", normal_fov + 15.0, 0.25)
+		if is_instance_valid(timer_label):
+				timer_label.visible = true
+		show_message("SUPER SPEED! REACH THE END IN 10 SECONDS!", 2.5)
+func complete_speed_chellange() -> void:
+		if boost_timer_active:
+				boost_timer_active = false
+				walk_speed = normal_walk_speed
+				sprint_speed = normal_sprint_speed 
+				jump_velocity = normal_jump_velocity
+				if is_instance_valid(camera):
+						var tween = create_tween()
+						tween.tween_property(camera, "fov", normal_fov, 0.3)
+				if is_instance_valid(timer_label):
+						timer_label.visible = false
+				if is_instance_valid(tick_sound):
+						tick_sound.stop()
+				show_message("CHALLENGE COMPLETE! CROWBAR UNLOCKED!", 3.0)

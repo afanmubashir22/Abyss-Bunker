@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cbncfj7cscn7m"]
+
+[ext_resource type="PackedScene" uid="uid://bjxn0i4ourl6s" path="res://bunker_assets/button_round_flat.glb" id="1_dgw4d"]
+[ext_resource type="Script" uid="uid://bho36tj0hc3b5" path="res://Script/boost_end_button.gd" id="1_moy08"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_moy08"]
+size = Vector3(5.6069336, 4.6016846, 3.7624512)
+
+[node name="BoostEndButton" type="Node3D" unique_id=1622170106]
+script = ExtResource("1_moy08")
+
+[node name="Sketchfab_Scene" parent="." unique_id=821705203 instance=ExtResource("1_dgw4d")]
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=1129719517]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1403200604]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.56518555, 1.8008423, 0.024536133)
+shape = SubResource("BoxShape3D_moy08")

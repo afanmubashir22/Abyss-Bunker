@@ -580,7 +580,7 @@ omni_range = 30.0
 transform = Transform3D(-3.595974, 0, 0.06386648, 0, 1.9749969, 0, -0.1262025, 0, -1.8197917, -96.50747, 15.287179, 185.29564)
 
 [node name="Sketchfab_Scene11" parent="models" unique_id=2131645723 instance=ExtResource("3_bcbcq")]
-transform = Transform3D(-0.008058302, 0, -3.8640835, 3.607077, 0.008445283, -0.008632262, 0.015424361, -1.9749789, -3.691185e-05, -54.846275, 15.287179, 86.49944)
+transform = Transform3D(-0.008058302, 0, -3.8640835, 3.607077, 0.008445283, -0.008632262, 0.015424361, -1.9749789, -3.691185e-05, -54.846275, 13.594872, 86.49944)
 
 [node name="Sketchfab_Scene13" parent="models" unique_id=499710712 instance=ExtResource("3_bcbcq")]
 transform = Transform3D(3.467471, 0, 0, 0, -0.13859557, -4.088927, 0, 7.2115846, -0.07858289, -81.81733, 14.065131, 96.09324)
@@ -1081,7 +1081,7 @@ Answer the Robots Question correctly to obtain the screwdriver."
 [node name="HintComputer2" parent="." unique_id=979476380 instance=ExtResource("39_5dli4")]
 transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -8.902289, 12.904827, -11.373499)
 hint_text = "SYSTEM HINT:
-get the Crowbar and dont touch the laser else you get eliminated"
+Hi, I am terminator!. The facalty has stopped working.Nothing is working i need to ger the 3 void cores in order to leave the faculty and escape!"
 
 [node name="HintComputer3" parent="." unique_id=312782292 instance=ExtResource("39_5dli4")]
 transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.026002437, 0, -0.999662, 0.85516024, 12.904827, 23.63891)
