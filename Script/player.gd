@@ -12,6 +12,7 @@ extends CharacterBody3D
 @onready var head: Node3D = $Head
 @onready var flashlight: SpotLight3D = $Head/Camera3D/HandFlashlight/SpotLight3D
 @onready var crystal_label: Label = %CrystalLabel
+@onready var tick_sound: AudioStreamPlayer = get_node_or_null("TickSound")
 @onready var bgm_player: AudioStreamPlayer = $BGMPlayer
 @onready var hand_flashlight: Node3D = $Head/Camera3D/HandFlashlight
 @onready var hand_screwdriver: Node3D = $Head/Camera3D/HandScrewdriver
@@ -42,6 +43,7 @@ var laser_timer_active:bool = false
 var laser_time_left: float = 21.0
 var holding_crowbar: bool = false
 var has_keycard: bool = false
+var last_tick_second: int = -1
 var is_climbing: bool = false
 var  is_crouching: bool = false
 var stand_head_y: float = 0.0
@@ -97,10 +99,16 @@ func _physics_process(delta: float) -> void:
 				laser_time_left -= delta
 				if is_instance_valid(timer_label):
 						timer_label.text = "TIME LEFT: %.1f" % max(laser_time_left, 0.0)
+				if laser_time_left <= 5.0 and laser_time_left > 0.0: 
+						var current_sec = int(ceil(laser_time_left))
+						if current_sec != last_tick_second:
+								last_tick_second = current_sec
+								if is_instance_valid(tick_sound) and tick_sound.stream != null:
+										tick_sound.play()
 				if laser_time_left <= 0.0:
-						laser_timer_active = false
-						get_tree().reload_current_scene()
-						return
+								laser_timer_active = false
+								get_tree().reload_current_scene()
+								return
 		is_crouching = Input.is_key_pressed(KEY_CTRL) or Input.is_key_pressed(KEY_C)
 		
 		var target_head_y = stand_head_y - crouch_depth if is_crouching else stand_head_y
@@ -270,13 +278,16 @@ func unequip_tools() -> void:
 								hand_crowbar.visible = false
 func start_laser_timer(seconds: float = 21.0) -> void:
 		laser_time_left = seconds
+		last_tick_second = -1
 		laser_timer_active = true
 		if is_instance_valid(timer_label):
 				timer_label.visible = true
 		show_message("21 SECONDS! GET THE KEY!", 2.5)
 func stop_laser_timer() -> void:
-		if laser_timer_active:
-				laser_timer_active = false
-				if is_instance_valid(timer_label):
-						timer_label.visible = false
-				show_message("Timer stopped!", 2.0)
+			if laser_timer_active:
+						laser_timer_active  = false
+						if is_instance_valid(timer_label):
+							timer_label.visible = false
+						if is_instance_valid(tick_sound):
+							tick_sound.stop()
+						show_message("Timer stopped!", 2.0)

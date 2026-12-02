@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://8g6n5bly7s6f" path="res://bunker_assets/crowbar.glb" id="4_3smsa"]
 [ext_resource type="AudioStream" uid="uid://sqa22f4ajeuh" path="res://bunker_assets/lexin_music-space-ambient-sci-fi-121842.mp3" id="4_sweqy"]
 [ext_resource type="AudioStream" uid="uid://bsriyp4q1ss7h" path="res://bunker_assets/wolfy_sanic-jump-15984.mp3" id="5_2hs0m"]
+[ext_resource type="AudioStream" uid="uid://c0o4mong7aihn" path="res://bunker_assets/reddog0607-clock-ticking-365218.mp3" id="8_8erm5"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
 height = 5.0
@@ -167,10 +168,10 @@ autowrap_mode = 3
 
 [node name="TimerLabel" type="Label" parent="HUD" unique_id=233463277]
 unique_name_in_owner = true
-offset_left = 177.0
-offset_top = 288.0
-offset_right = 264.0
-offset_bottom = 314.0
+offset_left = 286.0
+offset_top = 293.0
+offset_right = 373.0
+offset_bottom = 319.0
 theme_override_font_sizes/font_size = 15
 
 [node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=984116884]
@@ -179,3 +180,6 @@ autoplay = true
 
 [node name="JumpSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=1456767989]
 stream = ExtResource("5_2hs0m")
+
+[node name="TickSound" type="AudioStreamPlayer" parent="." unique_id=1344819604]
+stream = ExtResource("8_8erm5")
