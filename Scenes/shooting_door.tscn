@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://c58k6so3oe8c6" path="res://Script/shooting_door.gd" id="1_mdvfe"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mdvfe"]
+albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
+
 [sub_resource type="BoxMesh" id="BoxMesh_mdvfe"]
+material = SubResource("StandardMaterial3D_mdvfe")
 size = Vector3(9.5, 9.9, 1)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_dx122"]

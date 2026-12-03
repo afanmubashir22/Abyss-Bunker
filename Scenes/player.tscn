@@ -9,6 +9,7 @@
 [ext_resource type="AudioStream" uid="uid://bsriyp4q1ss7h" path="res://bunker_assets/wolfy_sanic-jump-15984.mp3" id="5_2hs0m"]
 [ext_resource type="PackedScene" uid="uid://dyrxnq5bpe7mq" path="res://bunker_assets/walther_p88_gun.glb" id="5_f1ek2"]
 [ext_resource type="AudioStream" uid="uid://c0o4mong7aihn" path="res://bunker_assets/reddog0607-clock-ticking-365218.mp3" id="8_8erm5"]
+[ext_resource type="AudioStream" uid="uid://kj6ge5q1uvbr" path="res://bunker_assets/mrfriends-pistol-shot-233473.mp3" id="10_tx1dd"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4flbx"]
 height = 5.0
@@ -77,7 +78,7 @@ transform = Transform3D(0.023046136, 0.17600882, 1.6778136, -0.83748853, 1.45779
 visible = false
 
 [node name="HandGun" parent="Head/Camera3D" unique_id=1365242493 instance=ExtResource("5_f1ek2")]
-transform = Transform3D(-0.0026542877, 0, -0.05523909, 0, 0.05530282, 0, 0.05523909, 0, -0.0026542877, 0.14023471, -1.1828604, -1.952412)
+transform = Transform3D(-7.04588e-05, 0, -0.055302773, 0, 0.05530282, 0, 0.055302773, 0, -7.04588e-05, -0.009912372, -1.2117198, -1.952412)
 visible = false
 
 [node name="GunRay" type="RayCast3D" parent="Head/Camera3D" unique_id=37246645]
@@ -182,6 +183,21 @@ offset_right = 373.0
 offset_bottom = 319.0
 theme_override_font_sizes/font_size = 15
 
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=918598757]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = -1.0
+offset_bottom = -1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 1, 0, 1)
+
 [node name="BGMPlayer" type="AudioStreamPlayer" parent="." unique_id=984116884]
 stream = ExtResource("4_sweqy")
 volume_db = -20.0
@@ -192,3 +208,6 @@ stream = ExtResource("5_2hs0m")
 
 [node name="TickSound" type="AudioStreamPlayer" parent="." unique_id=1344819604]
 stream = ExtResource("8_8erm5")
+
+[node name="GunSoundPlayer" type="AudioStreamPlayer" parent="." unique_id=854530887]
+stream = ExtResource("10_tx1dd")

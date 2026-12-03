@@ -7,10 +7,8 @@ albedo_color = Color(1, 0, 0, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_7f73g"]
 material = SubResource("StandardMaterial3D_vq1qf")
-size = Vector3(0.5, 0.5, 0.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_vq1qf"]
-size = Vector3(0.5, 0.5, 0.5)
 
 [node name="Target" type="StaticBody3D" unique_id=1077956806]
 script = ExtResource("1_vq1qf")

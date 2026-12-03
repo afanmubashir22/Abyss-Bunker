@@ -11,10 +11,12 @@ extends CharacterBody3D
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var crosshair: ColorRect = $HUD/Crosshair
 @onready var hand_gun: Node3D = $Head/Camera3D/HandGun
 @onready var gun_ray: RayCast3D = $Head/Camera3D/GunRay
 @onready var flashlight: SpotLight3D = $Head/Camera3D/HandFlashlight/SpotLight3D
 @onready var crystal_label: Label = %CrystalLabel
+@onready var gun_sound: AudioStreamPlayer = $GunSoundPlayer
 @onready var tick_sound: AudioStreamPlayer = get_node_or_null("TickSound")
 @onready var bgm_player: AudioStreamPlayer = $BGMPlayer
 @onready var hand_flashlight: Node3D = $Head/Camera3D/HandFlashlight
@@ -85,6 +87,8 @@ func _ready() -> void:
 						hand_crowbar.visible = false
 		if is_instance_valid(hand_gun):
 				hand_gun.visible = false
+		if is_instance_valid(crosshair):
+				crosshair.visible = false
 		if collision_shape.shape is CapsuleShape3D:
 				stand_height = collision_shape.shape.height
 		update_objective()
@@ -325,6 +329,8 @@ func unequip_tools() -> void:
 								hand_crowbar.visible = false
 				if is_instance_valid(hand_gun):
 						hand_gun.visible = false
+				if is_instance_valid(crosshair):
+						crosshair.visible = false
 func start_laser_timer(seconds: float = 21.0) -> void:
 		laser_time_left = seconds
 		last_tick_second = -1
@@ -385,10 +391,15 @@ func equip_gun() -> void:
 		holding_gun = true
 		if is_instance_valid(hand_gun):
 				hand_gun.visible = true
+		if is_instance_valid(crosshair):
+				crosshair.visible = true
 func shoot_gun() -> void:
 		if  shooting_won or ammo <= 0:
 				return
 		ammo -= 1
+		if is_instance_valid(gun_sound):
+						gun_sound.pitch_scale = randf_range(0.95, 1.05)
+						gun_sound.play()
 		
 		if is_instance_valid(gun_ray) and gun_ray.is_colliding():
 				var hit_obj = gun_ray.get_collider()
