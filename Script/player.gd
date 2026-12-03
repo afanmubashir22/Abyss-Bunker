@@ -97,32 +97,29 @@ func _ready() -> void:
 				normal_fov = camera.fov
 func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-				if not get_tree().paused:
-						Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+						if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+										if holding_gun:
+														shoot_gun()
+										elif not get_tree().paused:
+														Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 				rotate_y(-event.relative.x * mouse_sensitivity)
 				head.rotate_x(-event.relative.y * mouse_sensitivity)
 				head.rotation.x = clamp(head.rotation.x, deg_to_rad(-80), deg_to_rad(80))
 		if event is InputEventKey and event.pressed and not event.is_echo():
 				if event.keycode == KEY_F:
-						if has_flashlight:
-								flashlight.visible = not flashlight.visible
-						if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-						if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-										if holding_gun:
-												shoot_gun()
-										elif not get_tree().paused:
-												Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+								if has_flashlight:
+												flashlight.visible = not flashlight.visible
 				elif event.keycode == KEY_R:
 						var victory_ui = get_node_or_null("%VictoryScreen")
 						if is_instance_valid(victory_ui) and victory_ui.visible:
-								get_tree().reload_current_scene()
+										get_tree().reload_current_scene()
 				elif event.keycode == KEY_1:
 						toggle_screwdriver()
 				elif event.keycode == KEY_2:
 						toggle_crowbar()
 				elif event.keycode == KEY_3:
-						toogle_gun
+						toggle_gun()
 				
 func _physics_process(delta: float) -> void:
 		if laser_timer_active:
@@ -301,24 +298,33 @@ func toggle_crowbar() -> void:
 func equip_screwdriver() -> void:
 				holding_screwdriver = true
 				holding_crowbar = false
+				holding_gun = false
 				if is_instance_valid(hand_screwdriver):
 								hand_screwdriver.visible = true
 				if is_instance_valid(hand_crowbar):
 								hand_crowbar.visible = false
+				if is_instance_valid(hand_gun):
+								hand_gun.visible = false
 func equip_crowbar() -> void:
 				holding_crowbar = true
 				holding_screwdriver = false
+				holding_gun = false
 				if is_instance_valid(hand_crowbar):
 								hand_crowbar.visible = true
 				if is_instance_valid(hand_screwdriver):
 								hand_screwdriver.visible = false
+				if is_instance_valid(hand_gun):
+								hand_gun.visible = false
 func unequip_tools() -> void:
 				holding_screwdriver = false
 				holding_crowbar = false
+				holding_gun = false
 				if is_instance_valid(hand_screwdriver):
 								hand_screwdriver.visible = false
 				if is_instance_valid(hand_crowbar):
 								hand_crowbar.visible = false
+				if is_instance_valid(hand_gun):
+						hand_gun.visible = false
 func start_laser_timer(seconds: float = 21.0) -> void:
 		laser_time_left = seconds
 		last_tick_second = -1
@@ -395,7 +401,7 @@ func shoot_gun() -> void:
 				show_message("YOU WIN! DOOR OPENED!", 3.0)
 				get_tree().call_group("shooting_door", "open_door")
 		elif ammo <= 0:
-				show_message("OUT OF AMMO! RESTARTING CHALLANGE...", 2.5)
+				show_message("OUT OF AMMO! RESTARTING CHALLENGE...", 2.5)
 				ammo = 6
 				targets_hit = 0
 				get_tree().call_group("target", "reset_target")

@@ -48,15 +48,7 @@ corner_radius_bottom_left = 8
 
 [node name="Player" type="CharacterBody3D" unique_id=2134804852]
 script = ExtResource("1_4flbx")
-walk_speed = null
-sprint_speed = null
 jump_velocity = 10.0
-mouse_sensitivity = null
-fall_death_height = null
-crouch_speed = null
-crouch_depth = null
-crouch_lerp_speed = null
-climb_speed = null
 
 [node name="Head" type="Node3D" parent="." unique_id=1750788291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.99443, 0)
@@ -84,8 +76,9 @@ transform = Transform3D(-0.038562194, 1.6728454e-09, -0.99925625, -0.004098445, 
 transform = Transform3D(0.023046136, 0.17600882, 1.6778136, -0.83748853, 1.4577999, -0.14142506, -1.4644628, -0.8309084, 0.10728088, -0.5550833, -0.87900996, -0.99103844)
 visible = false
 
-[node name="Sketchfab_Scene" parent="Head/Camera3D" unique_id=1365242493 instance=ExtResource("5_f1ek2")]
+[node name="HandGun" parent="Head/Camera3D" unique_id=1365242493 instance=ExtResource("5_f1ek2")]
 transform = Transform3D(-0.0026542877, 0, -0.05523909, 0, 0.05530282, 0, 0.05523909, 0, -0.0026542877, 0.14023471, -1.1828604, -1.952412)
+visible = false
 
 [node name="GunRay" type="RayCast3D" parent="Head/Camera3D" unique_id=37246645]
 target_position = Vector3(0, 0, -50)

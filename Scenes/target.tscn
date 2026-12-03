@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://rhyyh6dgmolu"]
+
+[ext_resource type="Script" uid="uid://cld8u30vghfb2" path="res://Script/target.gd" id="1_vq1qf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vq1qf"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_7f73g"]
+material = SubResource("StandardMaterial3D_vq1qf")
+size = Vector3(0.5, 0.5, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vq1qf"]
+size = Vector3(0.5, 0.5, 0.5)
+
+[node name="Target" type="StaticBody3D" unique_id=1077956806]
+script = ExtResource("1_vq1qf")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2124066731]
+mesh = SubResource("BoxMesh_7f73g")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2135134022]
+shape = SubResource("BoxShape3D_vq1qf")

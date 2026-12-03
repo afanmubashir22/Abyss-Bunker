@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cbdcge6caiihq"]
+
+[ext_resource type="Script" uid="uid://c58k6so3oe8c6" path="res://Script/shooting_door.gd" id="1_mdvfe"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mdvfe"]
+size = Vector3(9.5, 9.9, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dx122"]
+size = Vector3(9.5, 9.9, 1)
+
+[node name="ShootingDoor" type="Node3D" unique_id=1846713451]
+script = ExtResource("1_mdvfe")
+
+[node name="DoorMesh" type="StaticBody3D" parent="." unique_id=1515096961]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="DoorMesh" unique_id=205573200]
+mesh = SubResource("BoxMesh_mdvfe")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DoorMesh" unique_id=1252661376]
+shape = SubResource("BoxShape3D_dx122")

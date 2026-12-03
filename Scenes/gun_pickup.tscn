@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dlvnclrgktyqk"]
+
+[ext_resource type="Script" uid="uid://cepibxtipdhfk" path="res://Script/gun_pickup.gd" id="1_l7boj"]
+[ext_resource type="PackedScene" uid="uid://dyrxnq5bpe7mq" path="res://bunker_assets/walther_p88_gun.glb" id="1_u3jir"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l7boj"]
+size = Vector3(4.553467, 5.660309, 5.9608765)
+
+[node name="GunPickup" type="Node3D" unique_id=1322597667]
+script = ExtResource("1_l7boj")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1365242493 instance=ExtResource("1_u3jir")]
+transform = Transform3D(0.10870717, 0, 0, 0, 0.09050646, 0, 0, 0, 0.09050646, 0, 0, 0)
+
+[node name="InteractArea" type="Area3D" parent="." unique_id=578016278]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1718341326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21691895, 2.158432, -0.6036072)
+shape = SubResource("BoxShape3D_l7boj")
