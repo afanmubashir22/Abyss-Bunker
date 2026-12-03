@@ -316,7 +316,7 @@ func stop_laser_timer() -> void:
 						if is_instance_valid(tick_sound):
 							tick_sound.stop()
 						show_message("Timer stopped!", 2.0)
-func start_speed_challenge(seconds: float = 10.0) -> void:
+func start_speed_challenge(seconds: float = 20.0) -> void:
 		boost_time_left = seconds
 		last_tick_second = -1
 		boost_timer_active = true
@@ -328,8 +328,8 @@ func start_speed_challenge(seconds: float = 10.0) -> void:
 				tween.tween_property(camera, "fov", normal_fov + 15.0, 0.25)
 		if is_instance_valid(timer_label):
 				timer_label.visible = true
-		show_message("SUPER SPEED! REACH THE END IN 10 SECONDS!", 2.5)
-func complete_speed_chellange() -> void:
+		show_message("SUPER SPEED! REACH THE END IN 20 SECONDS!", 2.5)
+func complete_speed_challenge() -> void:
 		if boost_timer_active:
 				boost_timer_active = false
 				walk_speed = normal_walk_speed
