@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://55g62rqucy1j"]
+
+[ext_resource type="PackedScene" uid="uid://ctserq3duwhqe" path="res://bunker_assets/sci-fi_portal_gate__red_neon_galactic_portal.glb" id="1_j20fm"]
+[ext_resource type="Script" uid="uid://cseqqf7petn8r" path="res://Script/portal.gd" id="1_oi2tk"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_oi2tk"]
+size = Vector3(12.302953, 12.106735, 3.7295532)
+
+[node name="Portal" type="Node3D" unique_id=1484987656]
+script = ExtResource("1_oi2tk")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1839163814 instance=ExtResource("1_j20fm")]
+transform = Transform3D(1.9448422, 0, 0, 0, 1.6056696, 0, 0, 0, 1.6056696, 0, 0, 0)
+
+[node name="TeleportArea" type="Area3D" parent="." unique_id=1104816320]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TeleportArea" unique_id=26360090]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095097065, 6.1008224, 1.3647766)
+shape = SubResource("BoxShape3D_oi2tk")
