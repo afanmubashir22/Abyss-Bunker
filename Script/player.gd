@@ -11,6 +11,8 @@ extends CharacterBody3D
 @onready var collision_shape: CollisionShape3D = $CollisionShape3D
 @onready var head: Node3D = $Head
 @onready var camera: Camera3D = $Head/Camera3D
+@onready var hand_gun: Node3D = $Head/Camera3D/HandGun
+@onready var gun_ray: RayCast3D = $Head/Camera3D/GunRay
 @onready var flashlight: SpotLight3D = $Head/Camera3D/HandFlashlight/SpotLight3D
 @onready var crystal_label: Label = %CrystalLabel
 @onready var tick_sound: AudioStreamPlayer = get_node_or_null("TickSound")
@@ -36,6 +38,11 @@ var message_tween: Tween
 var crystals_collected: int = 0
 var is_hidden: bool = false
 var has_flashlight: bool = false
+var has_gun: bool = false
+var holding_gun: bool = false
+var ammo: int = 6
+var targets_hit: int = 0
+var shooting_won: bool = false
 var has_key: bool = false
 var has_screwdriver: bool = false
 var holding_screwdriver: bool = false
@@ -76,6 +83,8 @@ func _ready() -> void:
 						hand_screwdriver.visible = false
 		if is_instance_valid(hand_crowbar):
 						hand_crowbar.visible = false
+		if is_instance_valid(hand_gun):
+				hand_gun.visible = false
 		if collision_shape.shape is CapsuleShape3D:
 				stand_height = collision_shape.shape.height
 		update_objective()
@@ -98,6 +107,12 @@ func _unhandled_input(event: InputEvent) -> void:
 				if event.keycode == KEY_F:
 						if has_flashlight:
 								flashlight.visible = not flashlight.visible
+						if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+						if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+										if holding_gun:
+												shoot_gun()
+										elif not get_tree().paused:
+												Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 				elif event.keycode == KEY_R:
 						var victory_ui = get_node_or_null("%VictoryScreen")
 						if is_instance_valid(victory_ui) and victory_ui.visible:
@@ -106,6 +121,9 @@ func _unhandled_input(event: InputEvent) -> void:
 						toggle_screwdriver()
 				elif event.keycode == KEY_2:
 						toggle_crowbar()
+				elif event.keycode == KEY_3:
+						toogle_gun
+				
 func _physics_process(delta: float) -> void:
 		if laser_timer_active:
 				laser_time_left -= delta
@@ -343,3 +361,44 @@ func complete_speed_challenge() -> void:
 				if is_instance_valid(tick_sound):
 						tick_sound.stop()
 				show_message("CHALLENGE COMPLETE! CROWBAR UNLOCKED!", 3.0)
+func pickup_gun() -> void:
+		has_gun = true
+		ammo = 6
+		targets_hit = 0
+		equip_gun()
+		show_message("Gun Acquired! Shoot 5 Targets(6 Bullets)", 3.0)
+func toggle_gun()  -> void:
+		if not has_gun:
+				return
+		if holding_gun:
+				unequip_tools()
+		else:
+				equip_gun()
+func equip_gun() -> void:
+		unequip_tools()
+		holding_gun = true
+		if is_instance_valid(hand_gun):
+				hand_gun.visible = true
+func shoot_gun() -> void:
+		if  shooting_won or ammo <= 0:
+				return
+		ammo -= 1
+		
+		if is_instance_valid(gun_ray) and gun_ray.is_colliding():
+				var hit_obj = gun_ray.get_collider()
+				if hit_obj.is_in_group("target") and hit_obj.has_method("hit"):
+						hit_obj.hit()
+						targets_hit += 1
+						
+		if targets_hit >= 5:
+				shooting_won = true
+				show_message("YOU WIN! DOOR OPENED!", 3.0)
+				get_tree().call_group("shooting_door", "open_door")
+		elif ammo <= 0:
+				show_message("OUT OF AMMO! RESTARTING CHALLANGE...", 2.5)
+				ammo = 6
+				targets_hit = 0
+				get_tree().call_group("target", "reset_target")
+		else:
+				show_message("Targets: %d/5 | Bullets left: %d" % [targets_hit, ammo], 1.5)
+						
