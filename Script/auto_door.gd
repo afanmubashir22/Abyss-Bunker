@@ -26,6 +26,8 @@ func _on_body_exited(body: Node3D) -> void:
 				move_door(closed_pos)
 				
 func move_door(target_pos: Vector3) -> void:
+		if not is_inside_tree():
+						return
 		if door_tween:
 				door_tween.kill()
 		if is_instance_valid(door_sound)  and door_sound.stream != null:

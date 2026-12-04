@@ -320,8 +320,8 @@ size = Vector3(13.410278, 11.814331, 1)
 material = SubResource("StandardMaterial3D_kva58")
 
 [node name="CSGBox3D11" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=957453720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136.96886, 9.476322, -2.5079346)
-size = Vector3(8.41449, 1, 9.165283)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -136.96886, 9.476322, -2.3865051)
+size = Vector3(8.41449, 1, 8.922424)
 material = SubResource("StandardMaterial3D_5j71u")
 
 [node name="CSGBox3D15" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=2127609259]
@@ -330,12 +330,17 @@ size = Vector3(8.41449, 1, 5.281372)
 material = SubResource("StandardMaterial3D_ee7l0")
 
 [node name="CSGBox3D25" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1779697914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.44247, 6.1935205, -31.960487)
-size = Vector3(13.007018, 1, 11.645905)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -139.4452, 9.485066, -35.359688)
+size = Vector3(13.007018, 1, 6.2661896)
+material = SubResource("StandardMaterial3D_gn8l5")
+
+[node name="CSGBox3D35" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1683663914]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -150.8503, 6.58943, -35.359688)
+size = Vector3(8.499115, 1, 6.2661896)
 material = SubResource("StandardMaterial3D_gn8l5")
 
 [node name="CSGBox3D34" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1249639811]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.77658, 12.782946, -43.010582)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.77658, 16.411253, -43.010582)
 operation = 2
 size = Vector3(16.09021, 14.486877, 11.981079)
 material = SubResource("StandardMaterial3D_gn8l5")
@@ -454,9 +459,9 @@ size = Vector3(18.608473, 9.129242, 10.932898)
 material = SubResource("StandardMaterial3D_0vv3x")
 
 [node name="CSGBox3D32" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=132509907]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125.22058, 14.851191, -165.13316)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125.09965, 14.851191, -165.13316)
 operation = 2
-size = Vector3(66.6861, 9.953308, 8.904411)
+size = Vector3(66.44423, 9.953308, 8.904411)
 material = SubResource("StandardMaterial3D_jyqkj")
 
 [node name="CSGBox3D33" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=107206328]
@@ -843,7 +848,7 @@ transform = Transform3D(10.06197, 0, 0, 0, 10.275918, 0, 0, 0, 12.878228, -60.19
 transform = Transform3D(11.641741, 0, 0, 0, 11.641741, 0, 0, 0, 11.641741, -41.293873, 11.082769, -40.767513)
 
 [node name="Sketchfab_Scene61" parent="models" unique_id=156835438 instance=ExtResource("21_5dli4")]
-transform = Transform3D(11.641741, 0, 0, 0, 11.641741, 0, 0, 0, 11.641741, -48.55281, 9.681076, -41.64559)
+transform = Transform3D(11.641741, 0, 0, 0, 11.641741, 0, 0, 0, 11.641741, -49.13849, 9.886553, -41.665886)
 
 [node name="Sketchfab_Scene62" parent="models" unique_id=651370731 instance=ExtResource("17_sjtuv")]
 transform = Transform3D(-5.250361, 0, -0.093570255, 0, 5.2511945, 0, 0.093570255, 0, -5.250361, -41.899353, 11.386022, -81.07924)
@@ -931,7 +936,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.52418, 13.899672, -140.83
 [node name="Crystals" type="Node3D" parent="." unique_id=1138562490]
 
 [node name="Crystal" parent="Crystals" unique_id=413374265 instance=ExtResource("6_p1v5b")]
-transform = Transform3D(3.1112058, 0, 0, 0, 3.1112058, 0, 0, 0, 3.1112058, -137.42192, 8.998378, -29.581259)
+transform = Transform3D(3.1112058, 0, 0, 0, 3.1112058, 0, 0, 0, 3.1112058, -136.42233, 11.13997, -40.374542)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Crystals/Crystal" unique_id=1747379409]
 light_color = Color(1, 0, 0, 1)
@@ -1089,13 +1094,55 @@ reward_screwdriver = NodePath("../Screwdriver")
 [node name="AutoDoor6" type="Node3D" parent="." unique_id=36601347]
 
 [node name="AutoDoor" parent="AutoDoor6" unique_id=1415873703 instance=ExtResource("36_y8a40")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.015448, 15.014951, -26.189575)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30.067831, 15.014951, -26.189575)
 
 [node name="AutoDoor5" parent="AutoDoor6" unique_id=1556595889 instance=ExtResource("36_y8a40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.360722, 15.014951, 26.388247)
 
 [node name="AutoDoor2" parent="AutoDoor6" unique_id=1111695088 instance=ExtResource("36_y8a40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.47178, 14.961436, -14.342854)
+
+[node name="AutoDoor4" parent="AutoDoor6" unique_id=1082907907 instance=ExtResource("36_y8a40")]
+transform = Transform3D(-0.011012778, 0, 0.99993944, 0, 1, 0, -0.99993944, 0, -0.011012778, -94.20619, 14.961436, -84.659515)
+
+[node name="AutoDoor11" parent="AutoDoor6" unique_id=278814652 instance=ExtResource("36_y8a40")]
+transform = Transform3D(-0.079242036, 0, 0.99685544, 0, 1, 0, -0.99685544, 0, -0.079242036, -142.19533, 14.961436, -129.36436)
+
+[node name="AutoDoor18" parent="AutoDoor6" unique_id=1081739355 instance=ExtResource("36_y8a40")]
+transform = Transform3D(-0.079242036, 0, 0.99685544, 0, 1, 0, -0.99685544, 0, -0.079242036, -142.19533, 14.693887, -165.03624)
+
+[node name="AutoDoor12" parent="AutoDoor6" unique_id=1826684512 instance=ExtResource("36_y8a40")]
+transform = Transform3D(-0.079242036, 0, 0.99685544, 0, 1, 0, -0.99685544, 0, -0.079242036, -158.46083, 14.961436, -129.49922)
+
+[node name="AutoDoor6" parent="AutoDoor6" unique_id=841330632 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -210.07379, 14.826274, -78.419106)
+
+[node name="AutoDoor7" parent="AutoDoor6" unique_id=1882273044 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -147.83965, 14.826274, -91.72755)
+
+[node name="AutoDoor8" parent="AutoDoor6" unique_id=1325578508 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -165.07813, 14.826274, -91.72755)
+
+[node name="AutoDoor14" parent="AutoDoor6" unique_id=378634090 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -167.3582, 14.826274, -120.39861)
+
+[node name="AutoDoor15" parent="AutoDoor6" unique_id=1600261270 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -213.02403, 14.826274, -120.39861)
+
+[node name="AutoDoor16" parent="AutoDoor6" unique_id=323538475 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.82674, 14.826274, -158.91666)
+
+[node name="AutoDoor17" parent="AutoDoor6" unique_id=1877369838 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -217.67752, 14.826274, -173.67058)
+
+[node name="AutoDoor13" parent="AutoDoor6" unique_id=358309824 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -168.75304, 14.826274, -138.71611)
+
+[node name="AutoDoor9" parent="AutoDoor6" unique_id=1162486051 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -163.76054, 14.826274, -76.68597)
+
+[node name="AutoDoor10" parent="AutoDoor6" unique_id=720471778 instance=ExtResource("36_y8a40")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -146.6302, 14.826274, -76.68597)
 
 [node name="AutoDoor3" parent="AutoDoor6" unique_id=1558361982 instance=ExtResource("36_y8a40")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -84.08731, 14.961436, 11.7286005)
@@ -1251,7 +1298,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196.02524, -4.137903, -33.00
 move_offset = Vector3(0, 9, 0)
 
 [node name="Portal2" parent="." unique_id=624384613 node_paths=PackedStringArray("target_point") instance=ExtResource("43_bbwj2")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.51357, 5.1277676, -44.83569)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.51357, 8.9469595, -44.83569)
 target_point = NodePath("../MainDoorSpawn")
 
 [node name="MainDoorSpawn" type="Marker3D" parent="." unique_id=1809151211]
