@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://dvff1mf6ww6es"]
+
+[ext_resource type="Script" uid="uid://bxa78rqkjdwtt" path="res://Script/repair_part.gd" id="1_pu3c4"]
+[ext_resource type="PackedScene" uid="uid://bbxy1bra751qs" path="res://bunker_assets/sparkplug.glb" id="1_qn5ia"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_qn5ia"]
+size = Vector3(2.5638123, 2.052246, 2.124836)
+
+[node name="SparkPlug" type="Area3D" unique_id=1941963274]
+script = ExtResource("1_pu3c4")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1933625779 instance=ExtResource("1_qn5ia")]
+transform = Transform3D(0.15497237, 0, 0, 0, 0.15497237, 0, 0, 0, 0.15497237, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1003485723]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03614807, 0.52612305, -0.1802845)
+shape = SubResource("BoxShape3D_qn5ia")
+
+[node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=509559937]
