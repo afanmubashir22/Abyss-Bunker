@@ -59,6 +59,9 @@ var laser_timer_active:bool = false
 var laser_time_left: float = 21.0
 var holding_crowbar: bool = false
 var has_keycard: bool = false
+var has_sparkplug: bool = false
+var has_screw: bool = false
+var has_wire_cutter: bool = false
 var last_tick_second: int = -1
 var is_climbing: bool = false
 var  is_crouching: bool = false
@@ -287,6 +290,17 @@ func pickup_crowbar() -> void:
 		has_crowbar = true
 		equip_crowbar()
 		show_message("Crowbar Acquired!")
+func pickup_repair_part(part_name: String) -> void:
+		match part_name:
+				"sparkplug":
+						has_sparkplug = true
+						show_message("Sparkplug Acquired!")
+				"screw":
+						has_screw = true
+						show_message("Screw Acquired!")
+				"wire_cutter":
+						has_wire_cutter = true
+						show_message("Wire Cutter Acquired!")
 func toggle_screwdriver() -> void:
 				if not has_screwdriver:
 								return
