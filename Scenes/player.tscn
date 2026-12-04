@@ -49,7 +49,6 @@ corner_radius_bottom_left = 8
 
 [node name="Player" type="CharacterBody3D" unique_id=2134804852]
 script = ExtResource("1_4flbx")
-jump_velocity = 10.0
 
 [node name="Head" type="Node3D" parent="." unique_id=1750788291]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.99443, 0)

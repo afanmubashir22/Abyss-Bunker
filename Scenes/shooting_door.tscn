@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cbdcge6caiihq"]
 
 [ext_resource type="Script" uid="uid://c58k6so3oe8c6" path="res://Script/shooting_door.gd" id="1_mdvfe"]
+[ext_resource type="AudioStream" uid="uid://qgrtu3fdwypq" path="res://bunker_assets/freesound_community-sliding-noise-v2-83483 (1).mp3" id="2_yxpj8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mdvfe"]
 albedo_color = Color(0.17641911, 0.17641908, 0.17641908, 1)
@@ -22,3 +23,8 @@ mesh = SubResource("BoxMesh_mdvfe")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorMesh" unique_id=1252661376]
 shape = SubResource("BoxShape3D_dx122")
+
+[node name="SlideSoundPlayer" type="AudioStreamPlayer3D" parent="." unique_id=582821323]
+stream = ExtResource("2_yxpj8")
+volume_db = 80.0
+unit_size = 15.0

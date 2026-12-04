@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://b0cwx2v4tgs6t"]
+
+[ext_resource type="Script" uid="uid://c5xoxqsw4m0se" path="res://Scenes/moving_platform.gd" id="1_anqd2"]
+[ext_resource type="PackedScene" uid="uid://dpuxcg7kxhsvm" path="res://bunker_assets/celestial_swords_-_moving_platform_rune.glb" id="1_vvyo4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_anqd2"]
+size = Vector3(10.594971, 1, 9.139526)
+
+[node name="MovingPlatform" type="AnimatableBody3D" unique_id=1150901393]
+script = ExtResource("1_anqd2")
+
+[node name="Sketchfab_Scene" parent="." unique_id=1197263583 instance=ExtResource("1_vvyo4")]
+
+[node name="SM_ENV_Platform_Rune_T_Platforms_0" parent="Sketchfab_Scene/Sketchfab_model/67c0314a7c4348dfbbf20cbcff70fdfe_fbx/RootNode/SM_ENV_Platform_Rune" parent_id_path=PackedInt32Array(1197263583, 181051822) index="0" unique_id=1167201458]
+transform = Transform3D(5.1799717, 0, 0, 0, 4.7268877, 0, 0, 0, 4.548927, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1010788092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.05871582, 0.37647676, -0.03717041)
+shape = SubResource("BoxShape3D_anqd2")
+
+[editable path="Sketchfab_Scene"]
