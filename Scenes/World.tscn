@@ -47,6 +47,7 @@
 [ext_resource type="PackedScene" uid="uid://dlvnclrgktyqk" path="res://Scenes/gun_pickup.tscn" id="45_ivbkn"]
 [ext_resource type="PackedScene" uid="uid://cbdcge6caiihq" path="res://Scenes/shooting_door.tscn" id="46_ivbkn"]
 [ext_resource type="PackedScene" uid="uid://b0cwx2v4tgs6t" path="res://Scenes/moving_platform.tscn" id="47_0fglf"]
+[ext_resource type="Script" uid="uid://rk7ytk0au3nu" path="res://Script/parkour_checkpoint.gd" id="48_qtjmb"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w02q"]
 albedo_texture = ExtResource("1_eu7l1")
@@ -179,6 +180,9 @@ albedo_texture = ExtResource("1_eu7l1")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qtjmb"]
 albedo_color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wi82k"]
+size = Vector3(4.940796, 3.5767822, 7.06015)
 
 [node name="World" type="Node3D" unique_id=170261281]
 
@@ -325,34 +329,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.89348, 9.695875, 32.1191
 size = Vector3(8.41449, 1, 5.281372)
 material = SubResource("StandardMaterial3D_ee7l0")
 
-[node name="CSGBox3D34" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=960682422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -159.64838, 5.911846, 14.219736)
-size = Vector3(8.41449, 1, 9.165283)
-material = SubResource("StandardMaterial3D_ee7l0")
-
-[node name="CSGBox3D35" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=2142975720]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.78708, 5.911846, -2.034275)
-size = Vector3(11.909882, 1, 9.165283)
-material = SubResource("StandardMaterial3D_ee7l0")
-
-[node name="CSGBox3D37" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=574386054]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.74664, 8.854032, -2.034275)
-size = Vector3(8.41449, 1, 9.165283)
-material = SubResource("StandardMaterial3D_ee7l0")
-
-[node name="CSGBox3D23" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=830018884]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.6612, 7.23656, -35.58538)
-size = Vector3(9.843964, 1, 9.165283)
-material = SubResource("StandardMaterial3D_gn8l5")
-
-[node name="CSGBox3D24" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=201282303]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -164.36783, 7.0316143, -35.58538)
-size = Vector3(10.812119, 1, 9.165283)
-material = SubResource("StandardMaterial3D_gn8l5")
-
 [node name="CSGBox3D25" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1779697914]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.37732, 6.1935205, -34.177483)
-size = Vector3(25.920895, 1, 11.981079)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.44247, 6.1935205, -31.960487)
+size = Vector3(13.007018, 1, 11.645905)
+material = SubResource("StandardMaterial3D_gn8l5")
+
+[node name="CSGBox3D34" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1249639811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.77658, 12.782946, -43.010582)
+operation = 2
+size = Vector3(16.09021, 14.486877, 11.981079)
 material = SubResource("StandardMaterial3D_gn8l5")
 
 [node name="CSGBox3D20" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=667112049]
@@ -481,9 +466,9 @@ size = Vector3(66.6861, 9.953308, 8.904411)
 material = SubResource("StandardMaterial3D_jyqkj")
 
 [node name="CSGBox3D28" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1404672604]
-transform = Transform3D(-0.08562562, 0, 0.9963274, 0, 1, 0, -0.9963274, 0, -0.08562562, -148.7693, 14.851191, -102.73008)
+transform = Transform3D(-0.08562562, 0, 0.9963274, 0, 1, 0, -0.9963274, 0, -0.08562562, -149.23457, 14.851191, -108.14399)
 operation = 2
-size = Vector3(124.59973, 9.953308, 8.904411)
+size = Vector3(113.731995, 9.953308, 8.904411)
 material = SubResource("StandardMaterial3D_jyqkj")
 
 [node name="CSGBox3D31" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=601351]
@@ -611,7 +596,7 @@ size = Vector3(28.087524, 3.4251738, 1.8222656)
 material = SubResource("StandardMaterial3D_qtjmb")
 
 [node name="Player" parent="." unique_id=2134804852 instance=ExtResource("1_c6gwx")]
-transform = Transform3D(-0.027293552, 0, 0.9996274, 0, 1, 0, -0.9996274, 0, -0.027293552, -132.36026, 13.654277, -3.2625718)
+transform = Transform3D(-0.027293552, 0, 0.9996274, 0, 1, 0, -0.9996274, 0, -0.027293552, -57.697304, 13.654277, -3.2625718)
 
 [node name="FlashlightItem" parent="." unique_id=816178737 instance=ExtResource("5_eu7l1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.759773, 10.715822, -18.637745)
@@ -946,7 +931,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -85.52418, 13.899672, -140.83
 [node name="Crystals" type="Node3D" parent="." unique_id=1138562490]
 
 [node name="Crystal" parent="Crystals" unique_id=413374265 instance=ExtResource("6_p1v5b")]
-transform = Transform3D(3.1112058, 0, 0, 0, 3.1112058, 0, 0, 0, 3.1112058, -138.60974, 8.998378, -33.13407)
+transform = Transform3D(3.1112058, 0, 0, 0, 3.1112058, 0, 0, 0, 3.1112058, -137.42192, 8.998378, -29.581259)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Crystals/Crystal" unique_id=1747379409]
 light_color = Color(1, 0, 0, 1)
@@ -1250,10 +1235,36 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, 4.820857, 30.0776
 move_offset = Vector3(0, 4, 0)
 
 [node name="MovingPlatform5" parent="." unique_id=1036703787 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, 4.820857, -33.00592)
-move_offset = Vector3(0, 4, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, -2.5947886, -33.00592)
+move_offset = Vector3(6, 0, 0)
 
 [node name="MovingPlatform6" parent="." unique_id=1966589364 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -192.50703, 4.820857, -33.00592)
-move_offset = Vector3(0, 4, 0)
-move_speed = 3.5
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.82109, 4.423279, -33.00592)
+move_offset = Vector3(9, 0, 0)
+
+[node name="MovingPlatform8" parent="." unique_id=2045384390 instance=ExtResource("47_0fglf")]
+transform = Transform3D(-0.0019896454, 0, 0.99999803, 0, 1, 0, -0.99999803, 0, -0.0019896454, -162.28107, 4.423279, -42.478104)
+move_offset = Vector3(0, 0, 6)
+
+[node name="MovingPlatform7" parent="." unique_id=1281691668 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196.02524, -4.137903, -33.00592)
+move_offset = Vector3(0, 9, 0)
+
+[node name="Portal2" parent="." unique_id=624384613 node_paths=PackedStringArray("target_point") instance=ExtResource("43_bbwj2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.51357, 5.1277676, -44.83569)
+target_point = NodePath("../MainDoorSpawn")
+
+[node name="MainDoorSpawn" type="Marker3D" parent="." unique_id=1809151211]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -116.35933, 16.20597, -2.0695777)
+
+[node name="ParkourCheckpoint" type="Area3D" parent="." unique_id=161809876 node_paths=PackedStringArray("respawn_marker")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -132.90628, 14.196718, -3.570764)
+script = ExtResource("48_qtjmb")
+respawn_marker = NodePath("Marker3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ParkourCheckpoint" unique_id=1010730815]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.225891, 0.55841064, 1.0056)
+shape = SubResource("BoxShape3D_wi82k")
+
+[node name="Marker3D" type="Marker3D" parent="ParkourCheckpoint" unique_id=72610225]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3489227, 1.8969822, 1.7045038)

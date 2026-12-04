@@ -65,8 +65,10 @@ var  is_crouching: bool = false
 var stand_head_y: float = 0.0
 var stand_height: float = 5.0
 var stand_col_y: float = 1.0
+var spawn_position: Vector3
 func _ready() -> void:
 		add_to_group("player")
+		spawn_position = global_position
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		update_hud()
 		if is_instance_valid(hand_flashlight):
@@ -165,8 +167,8 @@ func _physics_process(delta: float) -> void:
 				var target_col_y = stand_col_y - (crouch_depth / 2.0) if is_crouching else stand_col_y
 				collision_shape.position.y = lerp(collision_shape.position.y, target_col_y, crouch_lerp_speed * delta)
 		if position.y < fall_death_height:
-						get_tree().reload_current_scene()
-						return
+										respawn()
+										return
 		if is_climbing:
 				var climb_dir := 0.0
 				if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
@@ -418,4 +420,7 @@ func shoot_gun() -> void:
 				get_tree().call_group("target", "reset_target")
 		else:
 				show_message("Targets: %d/5 | Bullets left: %d" % [targets_hit, ammo], 1.5)
-						
+func respawn() -> void:
+				global_position = spawn_position
+				velocity = Vector3.ZERO
+				show_message("Fell from world! Respawned.", 2.0)
