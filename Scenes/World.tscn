@@ -605,7 +605,7 @@ size = Vector3(28.087524, 3.4251738, 1.8222656)
 material = SubResource("StandardMaterial3D_qtjmb")
 
 [node name="Player" parent="." unique_id=2134804852 instance=ExtResource("1_c6gwx")]
-transform = Transform3D(-0.027293552, 0, 0.9996274, 0, 1, 0, -0.9996274, 0, -0.027293552, -57.697304, 13.654277, -3.2625718)
+transform = Transform3D(-0.027293552, 0, 0.9996274, 0, 1, 0, -0.9996274, 0, -0.027293552, 27.726057, 15.299623, -20.049547)
 
 [node name="FlashlightItem" parent="." unique_id=816178737 instance=ExtResource("5_eu7l1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.759773, 10.715822, -18.637745)
@@ -613,12 +613,42 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.759773, 10.715822, -18.637
 [node name="Light" type="Node3D" parent="." unique_id=1463218274]
 
 [node name="OmniLight3D" type="OmniLight3D" parent="Light" unique_id=2090883979]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.427586, 15.565373, -15.986773)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.427586, 15.565373, -17.33033)
 omni_range = 100.0
 
 [node name="OmniLight3D2" type="OmniLight3D" parent="Light" unique_id=866825653]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.07563, 18.93356, -58.079247)
-light_energy = 4.384
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40.788616, 18.026728, -58.079247)
+light_energy = 15.0
+omni_range = 30.0
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="Light" unique_id=213397042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -53.58767, 14.129728, -2.0105295)
+light_energy = 10.0
+omni_range = 30.0
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="Light" unique_id=585617891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -68.66298, 15.440979, -2.0105295)
+light_energy = 10.0
+omni_range = 30.0
+
+[node name="OmniLight3D6" type="OmniLight3D" parent="Light" unique_id=1107840854]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.74237, 15.440979, -22.542343)
+light_energy = 10.0
+omni_range = 30.0
+
+[node name="OmniLight3D7" type="OmniLight3D" parent="Light" unique_id=1967607335]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -76.74237, 15.440979, -43.086132)
+light_energy = 10.0
+omni_range = 30.0
+
+[node name="OmniLight3D8" type="OmniLight3D" parent="Light" unique_id=664544386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -155.15498, 15.440979, -6.7485046)
+light_energy = 10.0
+omni_range = 30.0
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="Light" unique_id=659002439]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.47045898, 16.37265, 0)
+light_energy = 10.0
 omni_range = 30.0
 
 [node name="models" type="Node3D" parent="." unique_id=320149828]
@@ -777,22 +807,22 @@ transform = Transform3D(0.08615689, 0, 0, 0, 0.08585244, 0, 0, 0, 0.112339824, -
 transform = Transform3D(0.08615008, 0, 0.0014116764, 0, 0.08585244, 0, -0.0010826513, 0, 0.11233093, 15.665119, 20.048462, 65.458595)
 
 [node name="Sketchfab_Scene42" parent="models" unique_id=232419340 instance=ExtResource("14_d3ars")]
-transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -15.799668, 10.704287, 69.244934)
+transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -15.799668, 10.1078615, 69.244934)
 
 [node name="Sketchfab_Scene45" parent="models" unique_id=1962079248 instance=ExtResource("14_d3ars")]
-transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -14.346613, 10.704287, 56.289635)
+transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -14.346613, 10.150322, 56.289635)
 
 [node name="Sketchfab_Scene46" parent="models" unique_id=1905839792 instance=ExtResource("14_d3ars")]
-transform = Transform3D(0.6044447, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -11.002082, 10.282652, 48.838448)
+transform = Transform3D(0.6044447, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -11.002082, 10.103407, 48.838448)
 
 [node name="Sketchfab_Scene49" parent="models" unique_id=311462242 instance=ExtResource("14_d3ars")]
-transform = Transform3D(0.35072815, 0, 0.023037119, 0, 0.35148394, 0, -0.023037119, 0, 0.35072815, 0.94245815, 10.704287, 72.704056)
+transform = Transform3D(0.35072815, 0, 0.023037119, 0, 0.35148394, 0, -0.023037119, 0, 0.35072815, 0.94245815, 10.106097, 72.704056)
 
 [node name="Sketchfab_Scene50" parent="models" unique_id=1044511106 instance=ExtResource("14_d3ars")]
-transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -6.477604, 10.704287, 52.657524)
+transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -6.477604, 10.197668, 52.657524)
 
 [node name="Sketchfab_Scene51" parent="models" unique_id=900458496 instance=ExtResource("14_d3ars")]
-transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -0.38417768, 10.704287, 53.45302)
+transform = Transform3D(0.35148394, 0, 0, 0, 0.35148394, 0, 0, 0, 0.35148394, -0.38417768, 10.152991, 53.45302)
 
 [node name="Sketchfab_Scene52" parent="models" unique_id=875050060 instance=ExtResource("15_l11rc")]
 transform = Transform3D(0.007600799, 0, -3.2022126, 0, 3.2022214, 0, 3.2022126, 0, 0.007600799, 17.664303, 10.722544, 65.76924)
@@ -1168,46 +1198,16 @@ transform = Transform3D(0.9997673, 0, -0.021570597, 0, 1, 0, 0.021570597, 0, 0.9
 [node name="Crowbar" parent="vent gate" unique_id=178378228 instance=ExtResource("28_0bcf6")]
 transform = Transform3D(1.429593, 0, 0, 0, 1.4096645, -0.23787017, 0, 0.23787017, 1.4096645, -29.15937, 81.1183, 292.35757)
 
-[node name="HintComputer" parent="." unique_id=2001939500 instance=ExtResource("39_5dli4")]
-transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -35.261375, 12.904827, -79.4982)
-hint_text = "SYSTEM HINT:
-Answer the Robots Question correctly to obtain the screwdriver."
-
-[node name="HintComputer4" parent="." unique_id=1276172865 instance=ExtResource("39_5dli4")]
-transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -28.078796, 12.904827, -79.4982)
-hint_text = "SYSTEM HINT:
-Press \"GREEN\" = SuperSpeed.
-Press \"RED\" = End the level.
-
-Obtain crowbar by completing the level! Under 20 sec."
-
-[node name="HintComputer2" parent="." unique_id=979476380 instance=ExtResource("39_5dli4")]
-transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -8.902289, 12.904827, -11.373499)
-hint_text = "SYSTEM HINT:
-Hi, I am terminator!. The facalty has stopped working.Nothing is working i need to ger the 3 void cores in order to leave the faculty and escape!"
-
-[node name="HintComputer3" parent="." unique_id=312782292 instance=ExtResource("39_5dli4")]
-transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.026002437, 0, -0.999662, 0.85516024, 12.904827, 23.63891)
-hint_text = "SYSTEM HINT:
-WALK = WASD      JUMP = SPACE    SPRINT = SHIFT    CROUCH = CTRL/C     TOOGLE = 1,2     1 = SCREWDRIVER 2 = CROWBAR   INTERACT = E     Turn ON the switch to open light.
-"
-
-[node name="HintComputer5" parent="." unique_id=1054819329 instance=ExtResource("39_5dli4")]
-transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.026002437, 0, -0.999662, -102.02507, 12.904827, 1.9114852)
-hint_text = "SYSTEM HINT:
-HIT ATLEAST 5 TARGETS TO GET THROUGH THE DOOR.
-BONUS: OPEN LIGHT BEFORE YOU AIM."
-
 [node name="BoostStartButton" parent="." unique_id=73931642 instance=ExtResource("40_uvb3s")]
 transform = Transform3D(0.9963528, 0, 0.08532989, 0, 1, 0, -0.08532989, 0, 0.9963528, -43.641117, 86.981285, -87.31035)
 
 [node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=2094043281]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.611946, 99.042435, 68.29474)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.611946, 95.37039, 68.29474)
 light_energy = 40.0
-omni_range = 4096.0
+omni_range = 100.0
 
 [node name="BoostEndButton" parent="." unique_id=1622170106 node_paths=PackedStringArray("reward_crowbar") instance=ExtResource("41_crxrm")]
-transform = Transform3D(1, 0, 0, 0, 0.00359542, 0.99999356, 0, -0.99999356, 0.00359542, -26.199615, 87.74044, 294.78812)
+transform = Transform3D(1, 0, 0, 0, 0.00359542, 0.99999356, 0, -0.99999356, 0.00359542, -26.199615, 85.65812, 294.78812)
 reward_crowbar = NodePath("../vent gate/Crowbar")
 
 [node name="Ladder2" parent="." unique_id=1624783480 instance=ExtResource("32_mq4nq")]
@@ -1219,7 +1219,7 @@ transform = Transform3D(-0.014468328, 0, 0.99989533, 0, 1, 0, -0.99989533, 0, -0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.837418, 68.66976, 58.46736)
 
 [node name="DeathZone2" parent="DeathZone" unique_id=599296935 instance=ExtResource("42_d4o7i")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.743744, 72.68145, -7.369299)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -34.743744, 72.68145, 18.008787)
 
 [node name="DeathZone3" parent="DeathZone" unique_id=930742646 instance=ExtResource("42_d4o7i")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -32.837418, 68.66976, 112.40855)
@@ -1269,38 +1269,6 @@ transform = Transform3D(1, 0, 0, 0, -0.026089732, -0.9996596, 0, 0.9996596, -0.0
 [node name="ShootingDoor" parent="." unique_id=1846713451 instance=ExtResource("46_ivbkn")]
 transform = Transform3D(0.03891101, 0, -0.99924266, 0, 1, 0, 0.99924266, 0, 0.03891101, -126.18961, 15.024956, -2.2610958)
 
-[node name="MovingPlatform" parent="." unique_id=1150901393 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.55542, 9.104514, 13.808663)
-move_offset = Vector3(6, 0, 0)
-
-[node name="MovingPlatform3" parent="." unique_id=1069028044 instance=ExtResource("47_0fglf")]
-transform = Transform3D(-0.9999991, 0, -0.0014137104, 0, 1, 0, 0.0014137104, 0, -0.9999991, -195.52144, 6.838603, 33.056953)
-move_offset = Vector3(6, 0, 0)
-
-[node name="MovingPlatform2" parent="." unique_id=812798768 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.45514, 9.415442, 30.07763)
-move_offset = Vector3(0, 4, 0)
-
-[node name="MovingPlatform4" parent="." unique_id=1873149019 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, 4.820857, 30.07763)
-move_offset = Vector3(0, 4, 0)
-
-[node name="MovingPlatform5" parent="." unique_id=1036703787 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, -2.5947886, -33.00592)
-move_offset = Vector3(6, 0, 0)
-
-[node name="MovingPlatform6" parent="." unique_id=1966589364 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.82109, 4.423279, -33.00592)
-move_offset = Vector3(9, 0, 0)
-
-[node name="MovingPlatform8" parent="." unique_id=2045384390 instance=ExtResource("47_0fglf")]
-transform = Transform3D(-0.0019896454, 0, 0.99999803, 0, 1, 0, -0.99999803, 0, -0.0019896454, -162.28107, 4.423279, -42.478104)
-move_offset = Vector3(0, 0, 6)
-
-[node name="MovingPlatform7" parent="." unique_id=1281691668 instance=ExtResource("47_0fglf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196.02524, -4.137903, -33.00592)
-move_offset = Vector3(0, 9, 0)
-
 [node name="Portal2" parent="." unique_id=624384613 node_paths=PackedStringArray("target_point") instance=ExtResource("43_bbwj2")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.51357, 8.9469595, -44.83569)
 target_point = NodePath("../MainDoorSpawn")
@@ -1320,14 +1288,84 @@ shape = SubResource("BoxShape3D_wi82k")
 [node name="Marker3D" type="Marker3D" parent="ParkourCheckpoint" unique_id=72610225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3489227, 1.8969822, 1.7045038)
 
-[node name="PartsDoor" parent="." unique_id=630306938 instance=ExtResource("49_rfukx")]
-transform = Transform3D(-0.0010123253, 0, -0.9999996, 0, 1, 0, 0.9999996, 0, -0.0010123253, -85.20805, 14.784533, -106.238434)
+[node name="Moving" type="Node3D" parent="." unique_id=1440682597]
 
-[node name="SparkPlug" parent="." unique_id=1941963274 instance=ExtResource("50_irs1d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.422516, 11.513963, -27.070776)
+[node name="MovingPlatform" parent="Moving" unique_id=1150901393 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -133.55542, 9.104514, 13.808663)
+move_offset = Vector3(6, 0, 0)
 
-[node name="WireCutter" parent="." unique_id=1714511926 instance=ExtResource("51_ofme6")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.99614, 12.822754, -30.93845)
+[node name="MovingPlatform3" parent="Moving" unique_id=1069028044 instance=ExtResource("47_0fglf")]
+transform = Transform3D(-0.9999991, 0, -0.0014137104, 0, 1, 0, 0.0014137104, 0, -0.9999991, -195.52144, 6.838603, 33.056953)
+move_offset = Vector3(6, 0, 0)
 
-[node name="Screw" parent="." unique_id=958809569 instance=ExtResource("52_jdyvg")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.39557, 10.538946, -29.99667)
+[node name="MovingPlatform2" parent="Moving" unique_id=812798768 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -157.45514, 9.415442, 30.07763)
+move_offset = Vector3(0, 4, 0)
+
+[node name="MovingPlatform4" parent="Moving" unique_id=1873149019 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, 4.820857, 30.07763)
+move_offset = Vector3(0, 4, 0)
+
+[node name="MovingPlatform5" parent="Moving" unique_id=1036703787 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -211.52745, -2.5947886, -33.00592)
+move_offset = Vector3(6, 0, 0)
+
+[node name="MovingPlatform6" parent="Moving" unique_id=1966589364 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -181.82109, 4.423279, -33.00592)
+move_offset = Vector3(9, 0, 0)
+
+[node name="MovingPlatform8" parent="Moving" unique_id=2045384390 instance=ExtResource("47_0fglf")]
+transform = Transform3D(-0.0019896454, 0, 0.99999803, 0, 1, 0, -0.99999803, 0, -0.0019896454, -162.28107, 4.423279, -42.478104)
+move_offset = Vector3(0, 0, 6)
+
+[node name="MovingPlatform7" parent="Moving" unique_id=1281691668 instance=ExtResource("47_0fglf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -196.02524, -4.137903, -33.00592)
+move_offset = Vector3(0, 9, 0)
+
+[node name="Repair parts" type="Node3D" parent="." unique_id=1879132773]
+
+[node name="SparkPlug" parent="Repair parts" unique_id=1941963274 instance=ExtResource("50_irs1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -206.454, 11.513963, -46.9518)
+
+[node name="WireCutter" parent="Repair parts" unique_id=1714511926 instance=ExtResource("51_ofme6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -216.23845, 12.175831, -154.42053)
+
+[node name="Screw" parent="Repair parts" unique_id=958809569 instance=ExtResource("52_jdyvg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -218.70534, 11.034067, -188.43936)
+
+[node name="PartsDoor" parent="Repair parts" unique_id=630306938 instance=ExtResource("49_rfukx")]
+transform = Transform3D(-0.0010123253, 0, -0.9999996, 0, 1, 0, 0.9999996, 0, -0.0010123253, -85.62612, 14.690098, -115.28868)
+open_height = 9.0
+slide_duration = 3.0
+
+[node name="Hint door" type="Node3D" parent="." unique_id=49840726]
+
+[node name="HintComputer" parent="Hint door" unique_id=2001939500 instance=ExtResource("39_5dli4")]
+transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -35.261375, 12.904827, -79.4982)
+hint_text = "SYSTEM HINT:
+Answer the Robots Question correctly to obtain the screwdriver."
+
+[node name="HintComputer4" parent="Hint door" unique_id=1276172865 instance=ExtResource("39_5dli4")]
+transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -28.078796, 12.904827, -79.4982)
+hint_text = "SYSTEM HINT:
+Press \"GREEN\" = SuperSpeed.
+Press \"RED\" = End the level.
+
+Obtain crowbar by completing the level! Under 20 sec."
+
+[node name="HintComputer2" parent="Hint door" unique_id=979476380 instance=ExtResource("39_5dli4")]
+transform = Transform3D(1, 0, 0, 0, 1, 3.7252903e-09, 0, 0, 1, -8.902289, 12.904827, -11.373499)
+hint_text = "SYSTEM HINT:
+Hi, I am terminator!. The facalty has stopped working.Nothing is working i need to ger the 3 void cores in order to leave the faculty and escape!"
+
+[node name="HintComputer3" parent="Hint door" unique_id=312782292 instance=ExtResource("39_5dli4")]
+transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.026002437, 0, -0.999662, 0.85516024, 12.904827, 23.63891)
+hint_text = "SYSTEM HINT:
+WALK = WASD      JUMP = SPACE    SPRINT = SHIFT    CROUCH = CTRL/C     TOOGLE = 1,2     1 = SCREWDRIVER 2 = CROWBAR   INTERACT = E     Turn ON the switch to open light.
+"
+
+[node name="HintComputer5" parent="Hint door" unique_id=1054819329 instance=ExtResource("39_5dli4")]
+transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.026002437, 0, -0.999662, -102.02507, 12.904827, 1.9114852)
+hint_text = "SYSTEM HINT:
+HIT ATLEAST 5 TARGETS TO GET THROUGH THE DOOR.
+BONUS: OPEN LIGHT BEFORE YOU AIM."
