@@ -4,16 +4,17 @@
 [ext_resource type="PackedScene" uid="uid://cqacu03bm71tf" path="res://bunker_assets/screws.glb" id="1_sa2bq"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_sa2bq"]
-size = Vector3(1.4776001, 2.265747, 1.5593872)
+size = Vector3(1.7289124, 2.6954956, 1.5593872)
 
 [node name="Screw" type="Area3D" unique_id=958809569]
 script = ExtResource("1_6cr6i")
+part_type = "screw"
 
 [node name="Sketchfab_Scene" parent="." unique_id=1536137872 instance=ExtResource("1_sa2bq")]
-transform = Transform3D(2.1343765, 0, 0, 0, 2.1343765, 0, 0, 0, 2.1343765, 0, 0, 0)
+transform = Transform3D(3.9710546, 0, 0, 0, 3.9710546, 0, 0, 0, 3.9710546, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=2005751805]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.029693604, 0.63287354, 0.007537842)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.095962524, 0.8477478, 0.007537842)
 shape = SubResource("BoxShape3D_sa2bq")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=513075047]

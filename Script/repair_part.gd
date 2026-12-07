@@ -16,7 +16,7 @@ func _process(delta: float) -> void:
 		
 		if picked_up or player_in_range == null:
 				return
-		if Input.is_action_just_pressed("Interact"):
+		if Input.is_action_just_pressed("interact"):
 				picked_up = true
 				if player_in_range.has_method("pickup_repair_part"):
 						player_in_range.pickup_repair_part(part_type)

@@ -48,6 +48,10 @@
 [ext_resource type="PackedScene" uid="uid://cbdcge6caiihq" path="res://Scenes/shooting_door.tscn" id="46_ivbkn"]
 [ext_resource type="PackedScene" uid="uid://b0cwx2v4tgs6t" path="res://Scenes/moving_platform.tscn" id="47_0fglf"]
 [ext_resource type="Script" uid="uid://rk7ytk0au3nu" path="res://Script/parkour_checkpoint.gd" id="48_qtjmb"]
+[ext_resource type="PackedScene" uid="uid://b0ctyc3tvawo" path="res://Scenes/parts_door.tscn" id="49_rfukx"]
+[ext_resource type="PackedScene" uid="uid://dvff1mf6ww6es" path="res://Scenes/sparkplug.tscn" id="50_irs1d"]
+[ext_resource type="PackedScene" uid="uid://b1tqp4qg8j83d" path="res://Scenes/wire_cutter.tscn" id="51_ofme6"]
+[ext_resource type="PackedScene" uid="uid://ctu1t2b05iv1x" path="res://Scenes/screw.tscn" id="52_jdyvg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w02q"]
 albedo_texture = ExtResource("1_eu7l1")
@@ -1315,3 +1319,15 @@ shape = SubResource("BoxShape3D_wi82k")
 
 [node name="Marker3D" type="Marker3D" parent="ParkourCheckpoint" unique_id=72610225]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.3489227, 1.8969822, 1.7045038)
+
+[node name="PartsDoor" parent="." unique_id=630306938 instance=ExtResource("49_rfukx")]
+transform = Transform3D(-0.0010123253, 0, -0.9999996, 0, 1, 0, 0.9999996, 0, -0.0010123253, -85.20805, 14.784533, -106.238434)
+
+[node name="SparkPlug" parent="." unique_id=1941963274 instance=ExtResource("50_irs1d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -87.422516, 11.513963, -27.070776)
+
+[node name="WireCutter" parent="." unique_id=1714511926 instance=ExtResource("51_ofme6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -83.99614, 12.822754, -30.93845)
+
+[node name="Screw" parent="." unique_id=958809569 instance=ExtResource("52_jdyvg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -86.39557, 10.538946, -29.99667)

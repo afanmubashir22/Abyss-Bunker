@@ -4,29 +4,27 @@
 [ext_resource type="PackedScene" uid="uid://cyc8y2yc44q32" path="res://bunker_assets/door_room_unreal_01 (1).glb" id="1_lfx5o"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1ix3l"]
-size = Vector3(0.8751221, 3.2554321, 4.0847473)
+size = Vector3(0.875, 15.172488, 18.245386)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lfx5o"]
-size = Vector3(3.0356598, 3.4501953, 4.2280273)
+size = Vector3(10.190193, 14.922241, 14.826538)
 
 [node name="PartsDoor" type="Node3D" unique_id=630306938]
 script = ExtResource("1_1ix3l")
-open_height = null
-slide_duration = null
 
 [node name="DoorMesh" type="StaticBody3D" parent="." unique_id=1188929430]
 
 [node name="Sketchfab_Scene" parent="DoorMesh" unique_id=185191462 instance=ExtResource("1_lfx5o")]
-transform = Transform3D(2.0201387, 0, 0, 0, 2.0201387, 0, 0, 0, 2.0201387, 0, 0, 0)
+transform = Transform3D(5.4812713, 0, 0, 0, 6.6027517, 0, 0, 0, 5.167302, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DoorMesh" unique_id=1100359664]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062438965, -0.03579712, -0.04524231)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.062438965, 0.094438076, -0.15692449)
 shape = SubResource("BoxShape3D_1ix3l")
 
 [node name="DetectArea" type="Area3D" parent="." unique_id=748644506]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="DetectArea" unique_id=319992915]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0635147, -0.16259766, 0.017333984)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6407814, 0.1104126, -1.91156)
 shape = SubResource("BoxShape3D_lfx5o")
 
 [node name="DoorSound" type="AudioStreamPlayer3D" parent="." unique_id=1532999117]
