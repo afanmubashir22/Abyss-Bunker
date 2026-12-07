@@ -62,6 +62,7 @@ var has_keycard: bool = false
 var has_sparkplug: bool = false
 var has_screw: bool = false
 var has_wire_cutter: bool = false
+var fuel_cans: int = 0
 var last_tick_second: int = -1
 var is_climbing: bool = false
 var  is_crouching: bool = false
@@ -264,6 +265,9 @@ func pickup_key() -> void:
 		has_key = true
 		stop_laser_timer()
 		show_message("Key Acquired!")
+func pickup_fuel_can() -> void:
+		fuel_cans  += 1
+		show_message("Fuel Can Acquired! (" + str(fuel_cans) + " / 2)")
 func show_message(text: String, duration: float = 2.5) -> void:
 		if not is_instance_valid(message_label):
 				return

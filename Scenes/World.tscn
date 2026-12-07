@@ -851,6 +851,9 @@ transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451
 [node name="Sketchfab_Scene80" parent="models" unique_id=23638472 instance=ExtResource("16_w86vl")]
 transform = Transform3D(2.2745438, 0, -0.003661442, 0, 1.3362541, 0, 0.006232451, 0, 1.3362489, -102.63939, 12.863447, 0.67949486)
 
+[node name="Sketchfab_Scene82" parent="models" unique_id=318752551 instance=ExtResource("16_w86vl")]
+transform = Transform3D(0.015877753, -0.0054780166, -1.3362103, 0.009002842, 1.3362333, -0.0054412074, 2.2744787, -0.005250855, 0.0093492605, -88.143486, 12.863447, -29.093693)
+
 [node name="Sketchfab_Scene55" parent="models" unique_id=340861400 instance=ExtResource("16_1fphk")]
 transform = Transform3D(9.122204, 0, 0, 0, 9.122204, 0, 0, 0, 9.122204, -11.828197, 16.529556, 43.355484)
 
@@ -1369,3 +1372,9 @@ transform = Transform3D(-0.999662, 0, 0.026002437, 0, 1, 3.7252903e-09, -0.02600
 hint_text = "SYSTEM HINT:
 HIT ATLEAST 5 TARGETS TO GET THROUGH THE DOOR.
 BONUS: OPEN LIGHT BEFORE YOU AIM."
+
+[node name="HintComputer6" parent="Hint door" unique_id=1589747874 instance=ExtResource("39_5dli4")]
+transform = Transform3D(0.09912864, 0, 0.99507475, 0, 1, 3.7252903e-09, -0.99507475, 0, 0.09912864, -88.60636, 12.904827, -29.196203)
+hint_text = "SYSTEM HINT:
+You need to a Sparkplug, a wie cutter and a screw to open the buker gate. 
+GOOD LUCK FOR THE MAZE!"
