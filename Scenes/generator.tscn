@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c6h8ipmguivds"]
+
+[ext_resource type="PackedScene" uid="uid://dy2hf3cds0ykr" path="res://bunker_assets/generator_lp.glb" id="1_3lb5q"]
+[ext_resource type="Script" uid="uid://c3x08k0kdi1rs" path="res://Scenes/generator.gd" id="1_pyrd2"]
+[ext_resource type="AudioStream" uid="uid://dka38vfl8n8ap" path="res://bunker_assets/freesound_community-small-diesel-generator-61728.mp3" id="3_pkqr7"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8su6d"]
+size = Vector3(20.59967, 14.045654, 13.050964)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_8mhug"]
+size = Vector3(21.696594, 35.080185, 31.245514)
+
+[node name="Generator" type="Node3D" unique_id=524140232]
+script = ExtResource("1_pyrd2")
+required_fuel = null
+vibration_intensity = null
+gate_open_height = null
+gate_slide_duration = null
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=1149012952]
+
+[node name="Sketchfab_Scene" parent="StaticBody3D" unique_id=1809846585 instance=ExtResource("1_3lb5q")]
+transform = Transform3D(0.18826151, 0, 0, 0, 0.18826151, 0, 0, 0, 0.18826151, 0, -2.3841858e-07, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1196169053]
+transform = Transform3D(0.99999994, 0, 0, 0, 0.99999994, 0, 0, 0, 0.99999994, -0.05630505, 0.5592042, 0.2377627)
+shape = SubResource("BoxShape3D_8su6d")
+
+[node name="DetactArea" type="Area3D" parent="." unique_id=1244986910]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetactArea" unique_id=437409501]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37026978, 9.762688, -8.518936)
+shape = SubResource("BoxShape3D_8mhug")
+
+[node name="EngineSound" type="AudioStreamPlayer3D" parent="." unique_id=183577274]
+stream = ExtResource("3_pkqr7")
