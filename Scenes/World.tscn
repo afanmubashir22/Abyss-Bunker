@@ -52,6 +52,9 @@
 [ext_resource type="PackedScene" uid="uid://dvff1mf6ww6es" path="res://Scenes/sparkplug.tscn" id="50_irs1d"]
 [ext_resource type="PackedScene" uid="uid://b1tqp4qg8j83d" path="res://Scenes/wire_cutter.tscn" id="51_ofme6"]
 [ext_resource type="PackedScene" uid="uid://ctu1t2b05iv1x" path="res://Scenes/screw.tscn" id="52_jdyvg"]
+[ext_resource type="PackedScene" uid="uid://bx654ch8lik3d" path="res://Scenes/generator_gate.tscn" id="53_jdyvg"]
+[ext_resource type="PackedScene" uid="uid://c6h8ipmguivds" path="res://Scenes/generator.tscn" id="54_26nav"]
+[ext_resource type="PackedScene" uid="uid://b603vn1vy2yiq" path="res://Scenes/fuel_can.tscn" id="55_ne1it"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6w02q"]
 albedo_texture = ExtResource("1_eu7l1")
@@ -140,9 +143,6 @@ albedo_texture = ExtResource("1_eu7l1")
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d3ars"]
 albedo_texture = ExtResource("1_eu7l1")
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l11rc"]
-albedo_color = Color(0, 0, 0, 1)
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_w86vl"]
 albedo_color = Color(0, 0, 0, 1)
 
@@ -184,6 +184,9 @@ albedo_texture = ExtResource("1_eu7l1")
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qtjmb"]
 albedo_color = Color(0.1148968, 0.11489681, 0.1148968, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jdyvg"]
+albedo_texture = ExtResource("1_eu7l1")
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_wi82k"]
 size = Vector3(4.940796, 3.5767822, 7.06015)
@@ -397,9 +400,9 @@ size = Vector3(24.758669, 3.4110718, 4.3618164)
 material = SubResource("StandardMaterial3D_rp4qs")
 
 [node name="CSGBox3D51" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=671517421]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 102.628525, 11.354219, 44.953655)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 97.97543, 11.354219, 44.953655)
 operation = 2
-size = Vector3(15.060487, 2.4649658, 2.8115234)
+size = Vector3(24.366669, 2.4649658, 2.8115234)
 material = SubResource("StandardMaterial3D_rp4qs")
 
 [node name="CSGBox3D48" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1640651272]
@@ -504,11 +507,6 @@ operation = 2
 size = Vector3(57.032593, 9.833923, 38.063454)
 material = SubResource("StandardMaterial3D_d3ars")
 
-[node name="CSGBox3D56" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1605605604]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.927244, 16.012285, 84.254)
-size = Vector3(7.72937, 5.921997, 1)
-material = SubResource("StandardMaterial3D_l11rc")
-
 [node name="CSGBox3D57" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=1096396356]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.084913, 16.012285, 84.254)
 size = Vector3(7.72937, 5.921997, 1)
@@ -603,6 +601,16 @@ material = SubResource("StandardMaterial3D_0fglf")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -108.224365, 11.929626, -10.734694)
 size = Vector3(28.087524, 3.4251738, 1.8222656)
 material = SubResource("StandardMaterial3D_qtjmb")
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=426885333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3749523, 15.29595, 64.97698)
+size = Vector3(0.9897461, 10.221069, 38.507828)
+material = SubResource("StandardMaterial3D_jdyvg")
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="BunkerMap/CSGCombiner3D" unique_id=907035893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.3183117, 13.832212, 64.49015)
+operation = 2
+size = Vector3(3.7646484, 7.0425262, 5.9997263)
 
 [node name="Player" parent="." unique_id=2134804852 instance=ExtResource("1_c6gwx")]
 transform = Transform3D(-0.027293552, 0, 0.9996274, 0, 1, 0, -0.9996274, 0, -0.027293552, 27.726057, 15.299623, -20.049547)
@@ -773,11 +781,8 @@ transform = Transform3D(4.019947, 0, 0, 0, 4.019947, 0, 0, 0, 9.047145, 13.67538
 [node name="Sketchfab_Scene71" parent="models" unique_id=1558484673 instance=ExtResource("17_sjtuv")]
 transform = Transform3D(4.019947, 0, 0, 0, 4.019947, 0, 0, 0, 9.047145, 11.312901, 10.256292, 83.62186)
 
-[node name="Sketchfab_Scene72" parent="models" unique_id=341618478 instance=ExtResource("17_sjtuv")]
-transform = Transform3D(4.019947, 0, 0, 0, 4.019947, 0, 0, 0, 9.047145, 0.28324604, 10.256292, 83.96572)
-
 [node name="Sketchfab_Scene73" parent="models" unique_id=1509136843 instance=ExtResource("17_sjtuv")]
-transform = Transform3D(4.019947, 0, 0, 0, 4.019947, 0, 0, 0, 9.047145, -2.1946242, 10.256292, 83.96572)
+transform = Transform3D(4.019947, 0, 0, 0, 4.019947, 0, 0, 0, 9.047145, -1.2848022, 10.256292, 83.96572)
 
 [node name="Sketchfab_Scene74" parent="models" unique_id=1952272787 instance=ExtResource("17_sjtuv")]
 transform = Transform3D(4.019947, 0, 0, 0, 4.019947, 0, 0, 0, 9.047145, -4.631239, 10.256292, 83.96572)
@@ -856,9 +861,6 @@ transform = Transform3D(0.015877753, -0.0054780166, -1.3362103, 0.009002842, 1.3
 
 [node name="Sketchfab_Scene55" parent="models" unique_id=340861400 instance=ExtResource("16_1fphk")]
 transform = Transform3D(9.122204, 0, 0, 0, 9.122204, 0, 0, 0, 9.122204, -11.828197, 16.529556, 43.355484)
-
-[node name="Sketchfab_Scene67" parent="models" unique_id=1983989580 instance=ExtResource("21_w0bku")]
-transform = Transform3D(3.7009935, 0, 0, 0, 2.1139832, 0, 0, 0, 2.1139832, 5.948243, 12.753056, 83.72711)
 
 [node name="Sketchfab_Scene68" parent="models" unique_id=1799387281 instance=ExtResource("21_w0bku")]
 transform = Transform3D(3.7009935, 0, 0, 0, 2.1139832, 0, 0, 0, 2.1139832, -13.202703, 12.630613, 83.72711)
@@ -1378,3 +1380,16 @@ transform = Transform3D(0.09912864, 0, 0.99507475, 0, 1, 3.7252903e-09, -0.99507
 hint_text = "SYSTEM HINT:
 You need to a Sparkplug, a wie cutter and a screw to open the buker gate. 
 GOOD LUCK FOR THE MAZE!"
+
+[node name="GeneratorGate" parent="." unique_id=1598598386 instance=ExtResource("53_jdyvg")]
+transform = Transform3D(0.017731648, 0, 0.99984276, 0, 1, 0, -0.99984276, 0, 0.017731648, -2.973534, 13.801396, 64.49166)
+
+[node name="Generator" parent="." unique_id=524140232 node_paths=PackedStringArray("target_gate") instance=ExtResource("54_26nav")]
+transform = Transform3D(-0.99980825, 0, -0.01958134, 0, 1, 0, 0.01958134, 0, -0.99980825, 5.5445495, 12.46192, 81.974754)
+target_gate = NodePath("../GeneratorGate")
+
+[node name="FuelCan" parent="." unique_id=809904874 instance=ExtResource("55_ne1it")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 85.61182, 10.352392, 49.47261)
+
+[node name="FuelCan2" parent="." unique_id=1099720329 instance=ExtResource("55_ne1it")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -63.4877, 10.676806, -51.84108)

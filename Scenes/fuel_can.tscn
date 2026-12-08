@@ -4,15 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://cvpvxvfnettk0" path="res://bunker_assets/vintage_rusty_jerry_can__3d_fuel_container.glb" id="1_uhmbd"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qif6h"]
-size = Vector3(0.8947754, 1.0656433, 1)
+size = Vector3(3.1266513, 5.2128735, 4.8667603)
 
 [node name="FuelCan" type="Area3D" unique_id=809904874]
 script = ExtResource("1_d3c6b")
 
 [node name="Sketchfab_Scene" parent="." unique_id=877152282 instance=ExtResource("1_uhmbd")]
+transform = Transform3D(3.0662608, 0, 0, 0, 3.0662608, 0, 0, 0, 3.0662608, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1817105311]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09240723, 0.4580536, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62285304, 2.5316687, 0.10702515)
 shape = SubResource("BoxShape3D_qif6h")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1581559051]

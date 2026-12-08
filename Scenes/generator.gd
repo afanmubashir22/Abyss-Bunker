@@ -7,7 +7,7 @@ extends Node3D
 @export var gate_slide_duration: float = 3.0
 
 @onready var machine_mesh: StaticBody3D = $MachineMesh
-@onready var detect_area: Area3D = $DetactArea
+@onready var detect_area: Area3D = $DetectArea
 @onready var engine_sound: AudioStreamPlayer3D = get_node_or_null("EngineSound")
 
 var player_in_range: Node = null
@@ -16,7 +16,7 @@ var base_mesh_pos: Vector3
 
 func _ready() -> void:
 		base_mesh_pos = machine_mesh.position
-		detact_area.body_entered.connect(_on_body_entered)
+		detect_area.body_entered.connect(_on_body_entered)
 		detect_area.body_exited.connect(_on_body_exited)
 		
 func _on_body_entered(body: Node3D) -> void:
@@ -30,7 +30,7 @@ func _on_body_exited(body: Node3D) -> void:
 		if body == player_in_range:
 				player_in_range = null
 				
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 		if is_running:
 				machine_mesh.position = base_mesh_pos + Vector3(
 						randf_range(-vibration_intensity, vibration_intensity),
@@ -42,7 +42,7 @@ func _process(delta: float) -> void:
 				return
 				
 		if Input.is_action_just_pressed("interact"):
-				if player_in_range.fueel_cans >= required_fuel:
+				if player_in_range.fuel_cans >= required_fuel:
 						start_machine()
 				else:
 						check_status(player_in_range)
@@ -56,5 +56,13 @@ func start_machine() -> void:
 		if not is_inside_tree():
 				return
 		is_running = true
-		player_in_range.fuel_cans
-		player_in_range.show_message
+		player_in_range.fuel_cans -= required_fuel
+		player_in_range.show_message("Power restored! Gate opening...")
+		
+		if is_instance_valid(engine_sound) and engine_sound.is_inside_tree() and engine_sound.stream != null:
+				engine_sound.play()
+				
+		if is_instance_valid(target_gate):
+				var open_pos = target_gate.position + Vector3(0, gate_open_height, 0)
+				var tween = create_tween()
+				tween.tween_property(target_gate, "position", open_pos, gate_slide_duration).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
