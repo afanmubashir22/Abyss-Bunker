@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bxa78rqkjdwtt" path="res://Script/repair_part.gd" id="1_fkxq2"]
 [ext_resource type="PackedScene" uid="uid://cwtqqoalp0bp" path="res://bunker_assets/wire_cutter.glb" id="1_r7abs"]
+[ext_resource type="AudioStream" uid="uid://c50o8e5h5xww7" path="res://bunker_assets/freesound_community-blink-93025.mp3" id="3_1oi54"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_r7abs"]
 size = Vector3(3.112671, 4.3096313, 3.6637268)
@@ -18,3 +19,4 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.031799316, 1.6548157, 0.681
 shape = SubResource("BoxShape3D_r7abs")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=415112671]
+stream = ExtResource("3_1oi54")

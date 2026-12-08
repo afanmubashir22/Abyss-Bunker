@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b248oosc3eq48" path="res://Script/fuel_can.gd" id="1_d3c6b"]
 [ext_resource type="PackedScene" uid="uid://cvpvxvfnettk0" path="res://bunker_assets/vintage_rusty_jerry_can__3d_fuel_container.glb" id="1_uhmbd"]
+[ext_resource type="AudioStream" uid="uid://c50o8e5h5xww7" path="res://bunker_assets/freesound_community-blink-93025.mp3" id="3_qif6h"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_qif6h"]
 size = Vector3(3.1266513, 5.2128735, 4.8667603)
@@ -17,3 +18,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.62285304, 2.5316687, 0.107
 shape = SubResource("BoxShape3D_qif6h")
 
 [node name="PickupSound" type="AudioStreamPlayer" parent="." unique_id=1581559051]
+stream = ExtResource("3_qif6h")
+volume_db = 24.0

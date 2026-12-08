@@ -25,14 +25,15 @@ extends CharacterBody3D
 @onready var jump_sound: AudioStreamPlayer = $JumpSoundPlayer
 @onready var timer_label: Label = %TimerLabel
 @onready var objectives: Array[String] = [
-				"OBJECTIVE 1:\nLocate the screwdriver",
-				"OBJECTIVE 2:\nFind the keycard",
-				"OBJECTIVE 3:\nOpen the KEYCARD DOOR and go LEFT",
-				"OBJECTIVE 4:\nEscape the drones and get the Void Core\n(WARNING: THE DRONES ARE ATTRACTED BY LIGHT)",
-				"OBJECTIVE 5:\nMove to the Second side and acruire void core red",
-				"OBJECTIVE 6:\nMove to another Side to complete the maze and acquire VOID CORE GREEN",
-				"OBJECTIVE 7:\nESCAPE THROUGH THE MAIN GATE."
-		]
+				"OBJECTIVE 1:\nFind something to pry open the sealed panels.",
+				"OBJECTIVE 2:\nLocate a heavy tool capable of forcing vents.",
+				"OBJECTIVE 3:\nThe bunker is dead. Find fuel and restore power.",
+				"OBJECTIVE 4:\nAccess the locked locker room through the vents",
+				"OBJECTIVE 5:\nSurvive the laser grid, cross the maze, and secure the Keycard.",
+				"OBJECTIVE 6:\nUnseal the main Gate and recover all 3 Void Core.",
+				"OBJECTIVE 7:\nSearch the Green Core maze for parts to repair the secondary gate.",
+				"OBJECTIVE 8:\nRestore the secondary bunker gate and evacuate."
+]
 var current_objective: int = 0
 @onready var message_label: Label = %MessageLabel
 @onready var objectives_label: Label = %ObjectivesLabel
@@ -235,12 +236,8 @@ func add_crystal() -> void:
 				hud_panel.pivot_offset = hud_panel.size / 2.0
 				hud_panel.scale = Vector2(1.15, 1.15)
 				tween.tween_property(hud_panel, "scale", Vector2.ONE, 0.2).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-		if crystals_collected == 1:
-				current_objective = 4
-		elif crystals_collected == 2:
-				current_objective = 5
-		elif crystals_collected >= 3:
-				current_objective = 6
+		if crystals_collected >= 3:
+				advance_objective(6)
 		update_objective()
 func update_hud() -> void:
 		if is_instance_valid(crystal_label):
@@ -260,11 +257,12 @@ func pickup_keycard() -> void:
 		stop_laser_timer()
 		print("Keycard acquired!")
 		show_message("Keycard Acquired!")
-		advance_objective(2)
+		advance_objective(5)
 func pickup_key() -> void:
 		has_key = true
 		stop_laser_timer()
 		show_message("Key Acquired!")
+		advance_objective(4)
 func pickup_fuel_can() -> void:
 		fuel_cans  += 1
 		show_message("Fuel Can Acquired! (" + str(fuel_cans) + " / 2)")
@@ -294,6 +292,7 @@ func pickup_crowbar() -> void:
 		has_crowbar = true
 		equip_crowbar()
 		show_message("Crowbar Acquired!")
+		advance_objective(2)
 func pickup_repair_part(part_name: String) -> void:
 		match part_name:
 				"sparkplug":
@@ -305,6 +304,8 @@ func pickup_repair_part(part_name: String) -> void:
 				"wire_cutter":
 						has_wire_cutter = true
 						show_message("Wire Cutter Acquired!")
+		if has_sparkplug and has_screw and has_wire_cutter:
+				advance_objective(7)
 func toggle_screwdriver() -> void:
 				if not has_screwdriver:
 								return

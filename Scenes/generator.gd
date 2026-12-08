@@ -58,7 +58,8 @@ func start_machine() -> void:
 		is_running = true
 		player_in_range.fuel_cans -= required_fuel
 		player_in_range.show_message("Power restored! Gate opening...")
-		
+		if player_in_range.has_method("advance_objective"):
+				player_in_range.advance_objective(3)
 		if is_instance_valid(engine_sound) and engine_sound.is_inside_tree() and engine_sound.stream != null:
 				engine_sound.play()
 				
