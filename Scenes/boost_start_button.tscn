@@ -4,16 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://dkvy5jpp18e4e" path="res://bunker_assets/rusty_green_button.glb" id="1_rdcxs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_jjlbx"]
-size = Vector3(9.143684, 8.272554, 7.1221876)
+size = Vector3(9.143684, 7.316453, 5.4912696)
 
 [node name="BoostStartButton" type="Node3D" unique_id=73931642]
 script = ExtResource("1_jjlbx")
 
 [node name="Sketchfab_Scene" parent="." unique_id=811459610 instance=ExtResource("1_rdcxs")]
-transform = Transform3D(1.0895667, 0, 0, 0, 1.2232618, 0, 0, 0, 1.3229966, 0, 0, 0)
+transform = Transform3D(0.5151765, 0, 0, 0, 0.5783911, 0, 0, 0, 0.62554836, 0, 0, 0)
 
 [node name="InteractArea" type="Area3D" parent="." unique_id=2121244821]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="InteractArea" unique_id=1303943442]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1846223, 0.44319785, -0.10181427)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.1846223, 0.92124856, 0.71364474)
 shape = SubResource("BoxShape3D_jjlbx")

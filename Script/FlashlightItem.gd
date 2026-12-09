@@ -21,3 +21,4 @@ func _unhandled_input(event: InputEvent) -> void:
 						pickup_sound.play()
 						await pickup_sound.finished
 						queue_free()
+			
