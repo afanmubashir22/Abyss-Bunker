@@ -1,152 +1,132 @@
-<a id="readme-top"></a>
+# ABYSS BUNKER 
 
-<!-- SHIELDS -->
-[![Contributors][contributors-shield]][contributors-url]
-[![Forks][forks-shield]][forks-url]
-[![Stargazers][stars-shield]][stars-url]
-[![Issues][issues-shield]][issues-url]
-[![MIT License][license-shield]][license-url]
+Abyss bunker is a 3D  first person exploration game, that has puzzles, parkour, and various task escape game in GODOT.
 
-<!-- HEADER -->
-<br />
-<div align="center">
-    <a href="https://github.com/BudzioT/Godot_Super-Wakatime">
-        <img src="https://cloud-bo1ln2br1-hack-club-bot.vercel.app/0godotwaka22.png"  alt="Godot Wakatime"/>
-    </a>
-    <h3 align="center"> Godot Super Wakatime </h3>
-    <p align="center">
-        Tool to measure time spent in loved by many people game engine - Godot
-        <br />
-        Officially approved to use in events created by Hack Club
-        <br />
-        <br />
-        <a href="https://godotengine.org/asset-library/asset/3484">Get from Asset Lib</a>
-        ·
-        <a href="https://youtu.be/rqAc-YdVXyM">View Demo</a>
-        ·
-        <a href="https://github.com/BudzioT/Godot_Super-Wakatime/issues/new">Report Bug / Request Feature</a>
-    </p>
-</div>
+# Controls
+W,A,S,D, / Arrow Keys : Walk |
+Mouse: Look around |
+Left Click :Fire  pistol (when equipped) |
+Shift: Sprint |
+Ctrl / C : Crouch |
+Space  : Jump / Jump off ladder |
+E : Interact/ Pickup Items / Fuel generator Open doors |
+F : ON / OFF  Flashligt
+1 : Equip / Unequip Screwdriver
+2 : Equip / Unequip Crowbar
+3 : Equip / Unequip Pistol
+R : Restart game (from Victory screen) |
+Esc: mouse relese / trigger the quit and continue screen
+# KEY Features
+Sequential Objective System: This game has a Dynamic HUD tracker that updates automatically about tasks completed or display messages about your progress.
 
-<!-- CONTENTS -->
-<details>
-    <summary>Table of Contents</summary>
-    <ol>
-        <li>
-            <a href="#about">About The Project</a>
-            <ul>
-                <li><a href="#built-with">Built Using</a></li>
-            </ul>
-        </li>
-        <li>
-            <a href="#getting-started">Getting Started</a>
-            <ul>
-                <li><a href="#installation">Installation</a></li>
-            </ul>
-        </li>
-        <li><a href="#usage">Usage</a></li>
-        <li><a href="#license">License</a></li>
-    </ol>
-</details>
+This  game also provides you Interactive Equipments and Inventory that you can switch between(Screw driver, Crowbar, Flashlight, and six round Pistol with (crosshair aiming) to solve environmental obstacle.
 
+This game has timed challenges and hazards like the 21  second laser grid countdown, a 20 second high speed parkour run with dynamic FOV scaling, fall respawn checkpoints, and a 6-bullet/5-target shooting puzzle
 
-<!-- ABOUT -->
-## About The Project
-<br />
+Audio and sound effects: This game has sound  effects for generators, sliding doors, and gunfire alongside on-screen status notifications.
 
-[![Product Screenshot][product-screenshot]](https://waka.hackclub.com)
+This game also have hint screens in computer written by a person who was  stuck in the faculty to help the player complete the game.
 
-This tool can successfully measure time spent building your games or apps in Godot.
-<br />
-Here's why:
-* It differentiates between switching a scene and script
-* It counts key presses as coding and mouse clicks as building scene
-* Changing scene structure results in a heartbeat sent
-* It correctly detects OS, machine name, language, editor, files
-* It can detect your cursor line and position
-* Time is split between: Building, Coding, Testing
-* In the future it will also detect testing your projects
+# THE GAMEPLAY
 
-It works on both Linux and Windows, it wasn't tested on macOS yet
-<br />
-You can also see your time spent in the editor itself:
-[![Time in editor][time-screenshot]]
+The player is stuck in a abandoned faculty. The game starts the player is at the games starting point and sees a flashlight and he picks that up then  he has to move forward and go right there he saw a robot and the robot asks him 5 simple general knowledge questions with 2 options each and the player has to choose the right answer
+1.. What Light does the lockers emit? | RED
+2.How many void Cores do you need? | 3
+Who is the developer of this game? | AFAN
+4. Who wrote the book harry potter? | J.K Rowling
+5. Did you liked the background music? | Yes
+After you complete this quiz the screwdriver appears next to the robot and you can Equip it using (E).Then after getting the screw driver you can see up using the stairs in the same room and complete and complete the parkour by attaining superspeed for some seconds using the green button and press the red button at the end before the timer ends and attain the crowbar again using (E) [You can shift from different tools by pressing 1,2.3] and use the portal to teleport back and then when you have the tools The next task will be opening the generator that requires fuel and you can find the 2 fuel cans in the corridor and the robot room. After  tuning on the generator and the lights of the 2nd room the heavy metal door opens and you can now go to the second side of the room and using the crowbar you can open the vent and crawl down using ladders and, you see a starting like when you cross it a timer appears and you have to reach the end dodging all the lasers [touch them immediately eliminates you] and grab the keycard and  comeback. Then when you have the screwdriver and the keycard you can now open the corridor vent and crouch through the vent and find you way through the vent maze after reaching the jail doors opens by the keycard  and you now attained the main doors keycard, After reaching back to the corridor and opening the door using the keycard. Now the corridor way divides into 3 levels or way:
 
-<p align="right">(<a href="#readme-top">top</a>)</p>
+# The main games motive is to attain 3 void cores:
+
+# WAY -1
+Way one in the room the contains lumen drones that attracts when they see lights  and hunts you down through the way when ever you open your flashlight to see your way through the walkway [BONUS TIP: HIDE USING THE WALLSIN THE HALLWAY] AND ATTAIN Void Core (BLUE) and comeback.
+
+# WAY -2
+This way has a gate that opens when the player shoots 5 targets using 6 bullets' with the pistol on the counter [The player has to turn on the light before shooting so its visible] and after completing the level doors open and a parkour level starts where the player has to complete the parkour by jumping over moving platforms and acquire void core (RED) and teleport back using the portal if you fell out of the platform the player respawns at the checkpoint instead of starting the game from the start
+
+# WAY -3
+This way opens and  you see a bunker gate that requires 3 repairing parts:
+1.screw
+2.Wire cutter
+3.Sparkplug
+
+The player has to find these items in the maze located from the right side of the bunker door and also the last void core green and sfter acquiring all of this the player can evacuate using th main gam escape door and win the game.
+
+The game has computer screen that can help you with the tasks
+
+# How to paly
+
+Open this game in GODOT 4 AND OPEN THE WORLD NODE OR PRESS F5.
+OR DIRCTY DOWNLOAD THE GAMES ZIP ON
 
 
-### Built Using
-I used the Ouch! CLI tool for decompression of files <br />
-This project was built using one simple, yet powerful language.<br />
-It required a lot of workarounds, but it was a pleasure to use it
-* [![GDScript][Godot]][Godot-url]
-* [![Ouch!][Ouch-shield]][Ouch-url]
 
-<p align="right">(<a href="#readme-top">top</a>)</p>
+# Screenshots.
+<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/6fb819f5-6a40-4938-87f7-8011407f6f78" />
 
-<!-- GETTING STARTED -->
-## Getting Started
-How to install and use this software? It's easy!
+<img width="1358" height="728" alt="image" src="https://github.com/user-attachments/assets/1f69fbd1-8e26-43ec-b4c3-a030b5c99a27" />
 
-### Installation
-You can either download it from the [Godot Asset Library](https://godotengine.org/asset-library/asset/3484).
-<br />Or you can manually install it, here's how to do it!
-1. Clone the repository
-    ```sh
-    git clone https://github.com/BudzioT/Godot_Super-Wakatime.git
-    ```
-2. Go into your project
-3. Insert the entire `./addons` folder into your project `res://` directory
+<img width="1366" height="733" alt="image" src="https://github.com/user-attachments/assets/6e536071-3afc-4b61-b5dd-6f5aef8a9e0f" />
 
-<p align="right">(<a href="#readme-top">top</a>)</p>
+<img width="1366" height="731" alt="image" src="https://github.com/user-attachments/assets/26bea61f-4795-4b1c-bd63-4a98c791295e" />
 
-<!-- USAGE -->
-## Usage
-Don't know how to use this plugin? Here are the steps:
-1. Turn on the plugin in your plugins. In your `Project -> Project Settings -> Plugins -> `Click the `Enable` checkbox near this plugin
-2. If prompted for API key, provide it from Wakatime website
-3. if there is an issue with it, please manually create `~/.wakatime.cfg` file with these contents:
-    ```sh
-    [settings]
-    api_key=xxxx
-    ```
-    Where xxxx is your api key
-<br /><br />
-If you are coming from Hack Club use this:
-    ```sh
-    [settings]
-    api_url = https://hackatime.hackclub.com/api/hackatime/v1
-    api_key=xxxx
-    ```
-4. Wakatime CLI should have been installed automatically along with Ouch! Decompression library
-5. Work on your project! You should see your results on either Wakatime or Hackatime!
-6. You can also see your time at the bottom panel
+<img width="1366" height="730" alt="image" src="https://github.com/user-attachments/assets/53bdb722-8e8d-41f7-b797-341a29604646" />
 
-<p align="right">(<a href="#readme-top">top</a>)</p>
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/6ee10c07-6c41-439f-88be-4b499cc5ff71" />
 
-<!-- LICENSE -->
-## License
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/e772d188-c185-4693-8382-cd8fb23f3b25" />
 
-Distributed under the MIT License. See `LICENSE` for more information.
+<img width="1366" height="725" alt="image" src="https://github.com/user-attachments/assets/3c26cde5-712c-4460-9253-f37880dab889" />
 
-<p align="right">(<a href="#readme-top">back to top</a>)</p>
+<img width="1366" height="726" alt="image" src="https://github.com/user-attachments/assets/83980723-97bd-4bc1-8f01-f8cef473db32" />
+
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/d40787be-3887-454d-a22f-77b348dbf8ce" />
+
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/da3fc072-8593-4578-8922-5f4ae5697591" />
+
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/d75a696c-e15f-496a-bd7d-817922528ee3" />
+
+<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/9008cf94-cb35-4529-8aa3-562138103e2a" />
+
+<img width="1366" height="725" alt="image" src="https://github.com/user-attachments/assets/6b1fb508-e6ec-4ac7-97cd-5eff8df1bf57" />
+
+<img width="1364" height="727" alt="image" src="https://github.com/user-attachments/assets/c5fcef68-3632-424c-9194-5339bb2d99b2" />
+
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/17c9dbcd-6779-453b-b4c9-5c30f7a1159d" />
+
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/7b9a6313-855e-43b9-9ad8-88b850ff618d" />
+
+<img width="1366" height="731" alt="image" src="https://github.com/user-attachments/assets/0ce8b52a-afe7-415a-8787-5cad7e22a5ba" />
+
+<img width="1366" height="726" alt="image" src="https://github.com/user-attachments/assets/cab12d10-e817-4939-93f6-f5dc881c11b3" />
+
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/2e14d6e7-f9d4-4412-b453-f319699b3c84" />
+
+<img width="1366" height="725" alt="image" src="https://github.com/user-attachments/assets/d17384f0-4dba-460c-9cab-0fe5e4d340b4" />
+
+<img width="1366" height="725" alt="image" src="https://github.com/user-attachments/assets/5d14fbff-dd62-4324-bf78-fac6ec31b47a" />
+
+<img width="1366" height="728" alt="image" src="https://github.com/user-attachments/assets/30613fa9-701b-4cef-93a2-abf991435f7c" />
+
+<img width="1366" height="727" alt="image" src="https://github.com/user-attachments/assets/f422a21d-f178-43c3-a833-b3d7a12069c1" />
+
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/a288e498-3db7-4547-80b8-416320b43ead" />
+
+<img width="1366" height="726" alt="image" src="https://github.com/user-attachments/assets/50b771fb-7897-498a-9057-2d6000cd36dc" />
+
+<img width="1366" height="730" alt="image" src="https://github.com/user-attachments/assets/12743686-bd43-4094-a1ab-e42eef0b3c2b" />
+
+<img width="1366" height="725" alt="image" src="https://github.com/user-attachments/assets/afa3064e-9dd0-48ec-bebc-75b89b19df0b" />
+
+<img width="1365" height="724" alt="image" src="https://github.com/user-attachments/assets/09a01fd1-f925-4e6a-be3d-59e8282b84bb" />
+
+<img width="1366" height="729" alt="image" src="https://github.com/user-attachments/assets/369323e4-a3c7-4fd7-bdb3-2318017b06e7" />
+
+<img width="1366" height="753" alt="image" src="https://github.com/user-attachments/assets/d5a0c64c-a224-4c51-b123-894baf2a9910" />
+
+<img width="1366" height="724" alt="image" src="https://github.com/user-attachments/assets/8c1e6cbf-1f7a-4cfa-940b-194ffbbce18b" />
 
 
-<!-- URLS -->
-[contributors-shield]: https://img.shields.io/github/contributors/budziot/Godot_Super-Wakatime?style=for-the-badge
-[contributors-url]: https://github.com/BudzioT/Godot_Super-Wakatime/graphs/contributors
-[forks-shield]: https://img.shields.io/github/forks/budziot/Godot_Super-Wakatime?style=for-the-badge
-[forks-url]: https://github.com/BudzioT/Godot_Super-Wakatime/forks
-[stars-shield]: https://img.shields.io/github/stars/budziot/Godot_Super-Wakatime?style=for-the-badge
-[stars-url]: https://github.com/BudzioT/Godot_Super-Wakatime/stargazers
-[issues-shield]: https://img.shields.io/github/issues/budziot/Godot_Super-Wakatime?style=for-the-badge
-[issues-url]: https://github.com/BudzioT/Godot_Super-Wakatime/issues
-[license-shield]: https://img.shields.io/github/license/budziot/Godot_Super-Wakatime?style=for-the-badge
-[license-url]: https://github.com/BudzioT/Godot_Super-Wakatime/blob/master/addons/godot_super-wakatime/LICENSE
-[product-screenshot]: https://cloud-j4wibbzz7-hack-club-bot.vercel.app/0image.png
-[product-logo]: https://cloud-j4wibbzz7-hack-club-bot.vercel.app/2godotwaka2.png
-[Godot]: https://img.shields.io/badge/Godot%20Engine-478CBF?logo=godotengine&logoColor=fff&style=flat
-[Godot-url]: https://godotengine.org/
-[Ouch-shield]: https://img.shields.io/badge/Ouch!-tool-blue?label=Ouch!
-[Ouch-url]: https://github.com/ouch-org/ouch
-[time-screenshot]: https://cloud-l88kldf50-hack-club-bot.vercel.app/0image.png
+
+
