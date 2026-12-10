@@ -60,6 +60,8 @@ The game has computer screen that can help you with the tasks
 Open this game in GODOT 4 AND OPEN THE WORLD NODE OR PRESS F5.
 OR DIRCTY DOWNLOAD THE GAMES ZIP ON
 
+or play here on itch:
+https://afaan-mubashir.itch.io/abyss-bunker
 
 
 # Screenshots.
