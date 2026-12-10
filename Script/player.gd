@@ -32,7 +32,7 @@ extends CharacterBody3D
 				"OBJECTIVE 5:\nSurvive the laser grid, cross the maze, and secure the Keycard.",
 				"OBJECTIVE 6:\nUnseal the main Gate and recover all 3 Void Core.",
 				"OBJECTIVE 7:\nSearch the Green Core maze for parts to repair the secondary gate.",
-				"OBJECTIVE 8:\nRestore the secondary bunker gate and evacuate."
+				"OBJECTIVE 8:\nRestorew the secondary bunker gate and evacuate."
 ]
 var current_objective: int = 0
 @onready var message_label: Label = %MessageLabel
